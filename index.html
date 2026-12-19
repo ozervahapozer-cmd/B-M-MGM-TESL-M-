@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BİM MGM – Mağaza Yönetim Sistemi Demo</title>
+<style>
+:root{--red:#d71920;--ink:#20242b;--muted:#68717d;--line:#e5e8ed;--bg:#f4f6f8;--card:#fff;--nav:#20242b}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--nav);color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:10px;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:24px}.brand b{font-size:17px}.brand small{display:block;color:#c5cbd3;margin-top:2px}
+.pill{border:1px solid #555d68;border-radius:30px;padding:6px 11px;color:#e6e9ed;font-size:12px}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 78px)}
+aside{background:#fff;border-right:1px solid var(--line);padding:20px 13px}
+aside .caption{font-size:11px;color:#929aa5;font-weight:700;letter-spacing:.08em;padding:6px 12px 12px}
+nav button{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:9px;margin:3px 0;color:#3c434d;font-weight:600;cursor:pointer}
+nav button.active,nav button:hover{background:#fff0f0;color:var(--red)}
+main{padding:28px;max-width:1400px;width:100%;margin:auto}
+h1{font-size:25px;margin:0 0 5px}h2{font-size:16px;margin:0 0 14px}p.sub{color:var(--muted);margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 24px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 2px 7px #18223008}
+.metric{font-size:27px;font-weight:800;margin:4px 0}.muted{color:var(--muted);font-size:12px}
+.metric-label{font-size:13px;color:#606a76}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.btn{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:8px;cursor:pointer;font-weight:600;color:#333}
+.btn.primary{background:var(--red);border-color:var(--red);color:white}.btn:hover{filter:brightness(.97)}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select{font:inherit;border:1px solid #d8dde4;border-radius:8px;padding:10px 11px;background:white;color:#222;width:100%;min-width:0;height:42px;box-sizing:border-box}
+textarea{font:inherit;border:1px solid #d8dde4;border-radius:8px;padding:10px 11px;background:white;color:#222;width:100%;min-width:0;min-height:88px;box-sizing:border-box}
+label{font-size:12px;color:#606a76;font-weight:700;display:block;margin:12px 0 6px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.date-duration-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px;align-items:start}
+@media(max-width:850px){.date-duration-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.date-duration-row{grid-template-columns:1fr}}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f8f9fb;color:#626c78;font-size:11px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0}tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:4px 8px;border-radius:30px;font-size:11px;font-weight:700;background:#edf7ef;color:#27743b}.tag.gray{background:#eef0f3;color:#5c6570}.tag.red{background:#fff0f0;color:#bd2027}.tag.amber{background:#fff5df;color:#946000}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer}.tabs button.active{background:#262a31;color:white;border-color:#262a31}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{border:1px solid var(--line);border-radius:9px;padding:11px;display:flex;gap:8px;align-items:center}.check input{width:auto}
+.hidden{display:none!important}.notice{padding:12px 14px;border-radius:9px;background:#fff8e9;color:#795600;border:1px solid #f1dfb2;font-size:12px;margin:12px 0}
+.filebox{border:1px dashed #bbc2cc;border-radius:10px;padding:20px;text-align:center;color:#68717d;background:#fafbfc}
+.progress{height:7px;background:#edf0f3;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:var(--red);width:60%}
+footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:sticky;top:78px;z-index:4;border-right:0;border-bottom:1px solid var(--line);padding:8px;overflow:auto}aside .caption{display:none}nav{display:flex;min-width:max-content}nav button{width:auto;white-space:nowrap;padding:9px 11px}main{padding:18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+#checks.checklist{display:flex;flex-direction:column;gap:7px}
+#checks .check{display:grid;grid-template-columns:26px minmax(250px,1.55fr) 112px minmax(200px,1fr);gap:8px;align-items:center;padding:7px 9px}
+#checks .check .item-title{font-size:12px;font-weight:650;line-height:1.25}
+#checks .check .item-choice{display:flex;gap:12px;align-items:center}
+#checks .check .item-choice label{margin:0;white-space:nowrap}
+#checks .check .item-choice input{width:auto}
+#checks .check textarea{width:100%;margin:0!important;min-height:34px;resize:vertical;padding:7px 9px;font-size:12px}
+@media(max-width:850px){#checks .check{grid-template-columns:26px minmax(0,1fr) 115px;gap:8px}#checks .check textarea{grid-column:2 / 4}}
+@media(max-width:520px){#checks .check{grid-template-columns:24px minmax(0,1fr);gap:7px}#checks .check .item-choice{grid-column:2}#checks .check textarea{grid-column:2}}
+@media(max-width:520px){header{padding:12px 15px}.brand small{font-size:10px}.cards{gap:9px}.card{padding:13px}.metric{font-size:23px}.formgrid,.checklist{grid-template-columns:1fr}h1{font-size:22px}}
+ .notice.success{border-color:#329b62;background:#effaf3;color:#17643a}
+
+.approval-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.approval-card{border:1px solid var(--line);border-radius:11px;padding:14px;background:#fff;min-width:0}
+.approval-card select{min-height:42px}.approval-card .approval-button{min-height:42px;width:100%;margin-top:8px}.approval-statement{background:#f7f8fa;border-left:3px solid var(--red);padding:10px;border-radius:6px;font-size:12px;margin:12px 0;color:#424a55}
+.choice-line{display:flex;align-items:center;gap:8px;font-size:12px;margin:12px 0}.choice-line input{width:auto}
+.approval-button{width:100%;margin:8px 0}
+@media(max-width:700px){.approval-grid{grid-template-columns:1fr}}
+
+@media print{
+ @page{size:A3 landscape;margin:4mm}
+ html,body{width:100%!important;height:100%!important;margin:0!important;padding:0!important;background:#fff!important;overflow:hidden!important}
+ body{font-size:8pt!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body *{visibility:hidden!important}
+ #delivery,#delivery *{visibility:visible!important}
+ #delivery{display:block!important;position:absolute!important;left:0!important;top:0!important;width:var(--pdf-layout-width,100%)!important;max-width:none!important;margin:0!important;padding:0!important;zoom:var(--pdf-zoom,.34)!important;transform:none!important}
+ #delivery h1{font-size:15pt!important;margin:0 0 2mm!important}
+ #delivery h2{font-size:9pt!important;margin:2mm 0!important;page-break-after:avoid}
+ #delivery .sub,#delivery .notice{font-size:6pt!important;margin:1mm 0!important;padding:2mm!important}
+ #delivery .panel,#delivery .approval-card,#delivery .check{box-shadow:none!important;break-inside:avoid!important;border-color:#aaa!important}
+ #delivery .formgrid{gap:2px 5px!important}
+ #delivery label{font-size:5.5pt!important;margin:1px 0!important}
+ #delivery input:not([type=checkbox]),#delivery select,#delivery textarea{height:auto!important;min-height:0!important;padding:1px 2px!important;border:1px solid #aaa!important;color:#111!important;background:#fff!important;font-size:5.5pt!important;line-height:1.1!important}
+ #delivery textarea{min-height:12px!important;max-height:22px!important;overflow:hidden!important;padding:1px!important}
+ #delivery .checklist{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1px 3px!important}
+ #delivery .check{display:grid!important;grid-template-columns:12px minmax(0,1fr) 60px minmax(0,.8fr)!important;gap:2px!important;margin:0!important;padding:1px 2px!important;font-size:5pt!important}
+ #delivery .check .item-title{font-size:5pt!important;line-height:1.05!important}
+ #delivery .check .item-choice{gap:3px!important;font-size:5pt!important}
+ #delivery .check .item-choice label{font-size:5pt!important}
+ #delivery .check textarea{height:12px!important;min-height:12px!important;max-height:12px!important;font-size:4.5pt!important}
+ #delivery .check input[type=radio]{transform:scale(.65)!important;margin:0!important}
+ #delivery .panel{padding:3px!important;margin:2px 0!important}
+ #delivery .btn,#delivery button,#delivery input[type=file],#delivery .filebox,#delivery .extension-box summary{display:none!important}
+ #delivery .approval-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px!important}
+ #delivery .approval-card{padding:3px!important;margin:1px 0!important}
+ #delivery .approval-statement,#delivery small.muted{font-size:5pt!important;margin:1px 0!important;padding:1px!important}
+ #delivery .row{gap:2px!important}
+ #delivery .tag{font-size:5pt!important;padding:1px 3px!important}
+ #delivery section,#delivery .panel{break-inside:avoid!important}
+}
+
+/* A3 yatay tek sayfa: iki sütunlu, daha okunabilir yazdırma düzeni */
+@media print{
+ @page{size:A3 landscape;margin:4mm}
+ #delivery{transform:none!important; transform-origin:top left!important;}
+ #delivery .date-duration-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1px 4px!important}
+ #delivery .extension-box{padding:2px 4px!important}
+ #delivery .extension-box summary{font-size:6pt!important;padding:0!important}
+ #delivery .checklist{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:2px 5px!important;align-items:start!important}
+ #delivery .check{min-height:0!important;grid-template-columns:13px minmax(0,1fr) 58px minmax(0,.85fr)!important;gap:3px!important;padding:2px 3px!important;border-radius:2px!important}
+ #delivery .check .item-title{font-size:6.5pt!important;line-height:1.12!important}
+ #delivery .check .item-choice,#delivery .check .item-choice label{font-size:6pt!important}
+ #delivery .check textarea{font-size:5.8pt!important;line-height:1.1!important;min-height:15px!important;height:15px!important;max-height:15px!important;padding:1px 2px!important}
+ #delivery h1{font-size:17pt!important;margin:0 0 1mm!important}
+ #delivery h2{font-size:10pt!important;margin:1mm 0!important}
+ #delivery .sub,#delivery .notice{font-size:6.5pt!important;margin:1mm 0!important;padding:1.5mm!important}
+ #delivery .panel{padding:4px!important;margin:2px 0!important}
+ #delivery .approval-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important}
+ #delivery .approval-card{padding:4px!important;margin:1px 0!important}
+ #delivery label{font-size:6.5pt!important;margin:1px 0!important}
+ #delivery input:not([type=checkbox]),#delivery select,#delivery textarea{font-size:6.5pt!important;min-height:14px!important;height:14px!important;padding:1px 2px!important;line-height:1.05!important}
+ #delivery #generalAssessment,#delivery #firmCompletionReply{height:25px!important;min-height:25px!important;max-height:25px!important}
+ #delivery .approval-statement,#delivery small.muted{font-size:5.8pt!important;margin:1px 0!important;padding:1px!important}
+ #delivery .filebox{padding:2px!important;font-size:6pt!important}
+ #delivery section,#delivery .panel,#delivery .approval-card{break-inside:avoid!important;page-break-inside:avoid!important}
+}
+
+/* PDF okunabilirlik düzeltmesi: A3 yatay sayfayı daha iyi doldurur */
+@media print{
+ #delivery .check .item-title{font-size:8pt!important;line-height:1.18!important}
+ #delivery .check .item-choice,#delivery .check .item-choice label{font-size:7.5pt!important}
+ #delivery .check textarea{font-size:7pt!important;min-height:18px!important;height:18px!important;max-height:18px!important}
+ #delivery label{font-size:7.5pt!important}
+ #delivery input:not([type=checkbox]),#delivery select,#delivery textarea{font-size:7.5pt!important;min-height:17px!important;height:17px!important}
+ #delivery .approval-statement,#delivery small.muted{font-size:7pt!important}
+ #delivery .sub,#delivery .notice{font-size:7.5pt!important}
+}
+
+/* Son PDF düzeni: otomatik A3 yatay, sayfa alanını daha dolu kullanır */
+@media print {
+  @page { size: A3 landscape; margin: 4mm; }
+  #delivery { transform-origin: top left !important; }
+  #delivery .check .item-title { font-size: 8.5pt !important; line-height: 1.2 !important; }
+  #delivery .check .item-choice, #delivery .check .item-choice label { font-size: 8pt !important; }
+  #delivery .check textarea { font-size: 7.5pt !important; min-height: 19px !important; height: 19px !important; max-height: 19px !important; }
+  #delivery label { font-size: 8pt !important; }
+  #delivery input:not([type=checkbox]), #delivery select, #delivery textarea { font-size: 8pt !important; }
+  #delivery .approval-statement, #delivery small.muted { font-size: 7.5pt !important; }
+}
+
+/* Mobil kullanım iyileştirmeleri: mevcut işlev ve içerik korunur */
+@media (max-width: 600px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-size: 14px; overflow-x: hidden; }
+  header { min-height: 60px; gap: 8px; padding: 10px 12px; }
+  .logo { width: 36px; height: 36px; font-size: 20px; }
+  .brand { gap: 9px; min-width: 0; }
+  .brand b { font-size: 15px; }
+  .brand small { font-size: 9px; line-height: 1.25; }
+  .pill { font-size: 10px; padding: 5px 7px; white-space: nowrap; }
+  .layout { display: block; min-height: 0; }
+  aside { top: 60px; padding: 6px 7px; }
+  nav { gap: 5px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  nav button { flex: 0 0 auto; min-height: 42px; margin: 0; padding: 9px 10px; font-size: 12px; }
+  main { width: 100%; max-width: none; padding: 14px 11px 24px; }
+  h1 { font-size: 21px; line-height: 1.25; }
+  h2 { font-size: 15px; }
+  p.sub { font-size: 12px; margin-bottom: 15px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 17px; }
+  .card, .panel { padding: 12px; border-radius: 10px; }
+  .metric { font-size: 21px; }
+  .metric-label, .muted { font-size: 11px; }
+  .grid2, .approval-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .formgrid { grid-template-columns: minmax(0, 1fr) !important; gap: 4px 10px; }
+  .date-duration-row { grid-template-columns: minmax(0, 1fr) !important; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea {
+    font-size: 16px !important; /* iOS otomatik yakınlaştırmasını önler */
+    max-width: 100%;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select { min-height: 44px; }
+  textarea { min-height: 88px; }
+  button, .btn, nav button, .tabs button { min-height: 42px; touch-action: manipulation; }
+  .row { align-items: stretch; }
+  .row > .btn, .row > button { flex: 1 1 auto; }
+  .tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .tabs button { flex: 0 0 auto; white-space: nowrap; }
+  .tablewrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 600px; }
+  #checks .check { grid-template-columns: 22px minmax(0, 1fr) !important; padding: 9px; }
+  #checks .check .item-choice { grid-column: 2; flex-wrap: wrap; gap: 12px; }
+  #checks .check textarea { grid-column: 2; }
+  .approval-card { padding: 12px; }
+  .filebox { padding: 14px 10px; overflow-wrap: anywhere; }
+  footer { padding: 15px 8px; }
+}
+@media (max-width: 380px) {
+  .pill { display: none; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  main { padding-left: 9px; padding-right: 9px; }
+}
+
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">B</div><div><b>BİM MGM</b><small>Mağaza Yönetim Sistemi · Aksaray Bölge</small></div></div><span class="pill">ETKİLEŞİMLİ DEMO</span></header>
+<div class="layout">
+<aside><div class="caption">ANA MENÜ</div><nav id="nav">
+<button class="active" data-page="overview">▦　Genel Bakış</button>
+<button data-page="stores">▤　Mağazalar</button>
+<button data-page="delivery">☑　Mağaza Teslim</button>
+<button data-page="surveys">▧　Mağaza Röleveleri</button>
+<button data-page="warranty">◷　Garanti Takip</button>
+</nav></aside>
+<main>
+<section id="overview" class="page">
+<h1>Genel Bakış</h1><p class="sub">Mağaza, teslim, belge ve garanti süreçlerinin tek merkezden görünümü.</p>
+<div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px">
+<div class="card"><div class="muted">Toplam Mağaza</div><div class="metric" id="totalStoresCount">187</div><div class="metric-label">Bölge mağaza listesinde kayıtlı toplam mağaza.</div></div>
+<div class="card"><div class="muted">Garantisi Devam Eden Mağaza</div><div class="metric" id="activeWarrantyCount">42</div><div class="metric-label">Gönderdiğin tabloda 2 yıl dolmasına kalan olarak işaretlenen mağazalar.</div></div>
+</div>
+<div class="panel">
+<h2>Yeni Mağaza Süreçlerinde Takip Edilecek İşler</h2>
+<p class="muted">Bu alan yalnızca sistemde bundan sonra oluşturulacak yeni mağaza teslim kayıtlarını izler. Geçmiş 187 mağazanın evrakları geriye dönük istenmez.</p>
+<div id="overviewPendingTasks" class="tablewrap">
+<table><thead><tr><th>Mağaza</th><th>Takip konusu</th><th>Sorumlu / işlem</th><th>Durum</th></tr></thead><tbody id="overviewPendingRows"><tr><td colspan="4" style="text-align:center;padding:22px;color:#68717d">Henüz yeni mağaza teslim kaydı bulunmuyor. Yeni kayıt oluşturuldukça eksik evrak ve onaylar burada listelenecek.</td></tr></tbody></table>
+</div>
+</div>
+</section>
+<section id="stores" class="page hidden">
+<h1>Mağazalar</h1><p class="sub">Bölgedeki kayıtlı mağazalar listelenir. Yeni mağaza, Mağaza Teslim bölümünde kesin teslim onaylandığında bu listeye otomatik eklenir.</p>
+<div class="row between" style="margin-bottom:12px"><input id="searchStore" placeholder="Mağaza kodu veya adı ara…" style="max-width:420px"><select id="elevFilter" style="max-width:180px"><option value="all">Tüm mağazalar</option><option value="yes">Asansörlü mağazalar</option></select></div>
+<div class="row" style="margin-bottom:12px"><span class="tag" id="storeTotalLabel">187 toplam mağaza</span><span class="tag gray" id="storeElevatorLabel">103 asansörlü mağaza</span></div>
+<div class="tablewrap"><table><thead><tr><th>Sıra</th><th>Mağaza kodu</th><th>Mağaza adı</th><th>Asansör</th></tr></thead><tbody id="storeRows"></tbody></table></div>
+</section>
+<section id="delivery" class="page hidden">
+<h1>Mağaza Teslim</h1><p class="sub">Firma yetkilisinin bilgisi tutanağa yazılır. Kontrol ve kabul kararlarını yalnızca MGM, SM ve BS kendi kullanıcı hesaplarıyla verir.</p>
+<div class="panel">
+<div class="formgrid">
+<div>
+<label>Teslim edilecek yeni mağaza</label>
+<div class="row" style="flex-wrap:nowrap;gap:10px;justify-content:flex-start">
+<button class="btn primary" id="showQuickStoreForm" type="button" style="white-space:nowrap">+ Yeni Mağaza Ekle</button>
+<div id="deliveryStoreSummary" class="notice" style="flex:1;margin:0">Henüz teslim için mağaza bilgisi girilmedi.</div>
+</div>
+<div id="quickStoreForm" class="notice hidden" style="margin-top:8px">
+<b>Yeni mağaza kaydı</b>
+<label>Mağaza kodu</label><input id="quickStoreCode" placeholder="Örn. Z123">
+<label>Mağaza adı</label><input id="quickStoreName" placeholder="Örn. MERKEZ / AKSARAY">
+<label>Asansör durumu</label><select id="quickStoreElevator"><option value="false">Asansör yok</option><option value="true">Asansör var</option></select>
+<div class="row" style="margin-top:8px"><button class="btn primary" id="quickAddStoreBtn" type="button">Bilgileri Teslim Formuna Al</button><button class="btn" id="cancelQuickStoreBtn" type="button">İptal</button></div>
+<div id="quickStoreMessage" style="margin-top:7px"></div>
+</div>
+</div>
+<div><label>Yüklenici firma</label><select id="deliveryFirm"><option>Yüklenici firma seçiniz</option></select></div>
+
+<div class="date-duration-row">
+<div><label>Firma işe başlama tarihi</label><input id="firmStartDate" type="date"></div>
+<div><label>İş süresi (takvim günü)</label><input id="commitDuration" type="number" min="0" step="1" placeholder="Örn. 20"><small class="muted" style="display:block;margin-top:5px">Başlangıç tarihine eklenecek gün sayısı.</small></div>
+<div><label>Firmanın taahhüt ettiği teslim tarihi (otomatik)</label><input id="firmCommitDate" type="date" readonly><small class="muted" style="display:block;margin-top:5px">Örnek: 19.12.2026 + 20 gün = 08.01.2027</small></div>
+</div>
+<div class="extension-box" style="grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fafbfc">
+<details id="deliveryExtensionDetails">
+<summary style="cursor:pointer;font-weight:700;color:#4b5563;padding:3px 0">Teslim Süresi Uzatımı (Varsa) – Özel Durum</summary>
+<p class="muted" style="margin:8px 0 4px">Yalnızca taahhüt edilen teslim süresinde uzatma yapıldığında doldurulur.</p>
+<div class="formgrid">
+<div><label>Uzatılan yeni teslim tarihi</label><input id="extendedDeliveryDate" type="date"></div>
+<div><label>Uzatma nedeni / açıklaması</label><input id="extensionReason" placeholder="Firma, resmi kurum vb. kaynaklı gecikme nedeni"></div>
+</div>
+</details>
+</div>
+<div><label>Kesin teslim tarihi</label><input id="finalDeliveryDate" type="date"></div>
+<div><label>Mağaza açılış tarihi</label><input id="storeOpeningDate" type="date"></div>
+</div>
+<div class="notice">Mevcut 31 iş kalemi alt alta gösterilir. Her kalem için Evet / Hayır seçilir; eksik olan işin açıklaması aynı satırda yazılır. Tüm eksikler için tek ortak tamamlama tarihi kullanılır.</div>
+<h2 style="margin-top:20px">31 maddelik teslim tutanağı</h2><div id="checks" class="checklist"></div>
+<label>Eksiklerin tamamlanması için ortak son tarih</label><input id="commonDue" type="date">
+<label>Genel değerlendirme / tutanak açıklaması</label><textarea id="generalAssessment" rows="4" placeholder="Mağazanın teslimine ilişkin genel değerlendirme ve diğer hususlar…"></textarea>
+<div class="panel" style="margin-top:18px;border:2px solid var(--line)">
+<h2 style="margin-top:0">TESLİM DEĞERLENDİRMESİ VE DİJİTAL ONAYLAR</h2>
+
+<div class="approval-card" style="margin-bottom:12px">
+ <div class="row between"><b>FİRMA YETKİLİSİ – BİLGİ</b><span class="tag gray">Sistem kullanıcısı değildir</span></div>
+ <label>Firma yetkilisi (Şantiye şefi / mühendis)</label><input id="deliveryFirmRepresentative" type="text" placeholder="Tutanakta yer alacak firma yetkilisinin adı soyadı">
+ <small class="muted">Firma yetkilisinin adı yalnızca tutanak ve bildirim kayıtlarında yer alır. Firmaya uygulama hesabı veya onay butonu verilmez.</small>
+</div>
+<div class="approval-grid">
+ <div class="approval-card">
+  <div class="row between"><b>MGM – MAĞAZA GELİŞTİRME</b><span class="tag gray" id="mgmApprovalStatus">Değerlendirme bekliyor</span></div>
+  <label>MGM yetkilisi</label><select id="deliveryMgm"><option value="">MGM seçiniz</option></select>
+  <label>Kontrol sonucu</label><select id="mgmDecision"><option value="">Seçiniz</option><option value="issue">Eksik / Tespit</option><option value="ok">Onaylı</option></select>
+  <button class="btn primary approval-button" type="button" id="confirmMgmApproval">Onayı Kaydet</button><small class="muted" id="mgmApprovalMeta">Henüz değerlendirme yapılmadı.</small>
+ </div>
+ <div class="approval-card">
+  <div class="row between"><b>SM – SATIŞ MÜDÜRÜ</b><span class="tag gray" id="smApprovalStatus">Değerlendirme bekliyor</span></div>
+  <label>SM yetkilisi</label><select id="deliverySm"><option value="">SM seçiniz</option></select>
+  <label>Kontrol sonucu</label><select id="smDecision"><option value="">Seçiniz</option><option value="issue">Eksik / Tespit</option><option value="ok">Onaylı</option></select>
+  <button class="btn primary approval-button" type="button" id="confirmSmApproval">Onayı Kaydet</button><small class="muted" id="smApprovalMeta">Henüz değerlendirme yapılmadı.</small>
+ </div>
+ <div class="approval-card">
+  <div class="row between"><b>BS – BÖLGE SORUMLUSU</b><span class="tag gray" id="bsApprovalStatus">Değerlendirme bekliyor</span></div>
+  <label>İlgili BS</label><select id="deliveryBs"><option value="">BS seçiniz</option></select>
+  <label>Kontrol sonucu</label><select id="bsDecision"><option value="">Seçiniz</option><option value="issue">Eksik / Tespit</option><option value="ok">Onaylı</option></select>
+  <button class="btn primary approval-button" type="button" id="confirmBsApproval">Onayı Kaydet</button><small class="muted" id="bsApprovalMeta">Henüz değerlendirme yapılmadı.</small>
+ </div>
+ <div class="approval-card" style="background:#fff">
+  <b style="font-size:13px">MGM – FİRMA E-POSTA TAKİBİ</b>
+  <label>Eksik bildirimi gönderilecek firma</label>
+  <select id="emailFirmSelect"><option value="">Firma seçiniz</option></select>
+  <div id="selectedFirmEmailPreview" class="muted" style="font-size:12px;margin-top:7px;min-height:18px">Firma seçildiğinde kayıtlı e-posta adresi burada görünecek.</div>
+  <button class="btn primary" style="width:100%;margin-top:10px" type="button" id="sendDefectEmailBtn">Firmaya Eksik Bildirimi Gönder</button>
+  <label style="margin-top:12px">Firma tamamlanma yanıtı</label>
+  <textarea id="firmCompletionReply" rows="2" placeholder="Firmanın e-posta ile bildirdiği tamamlanma bilgisini yazın"></textarea>
+  <button class="btn" style="width:100%;margin-top:8px" type="button" id="recordFirmReplyBtn">Yanıtı Kaydet</button>
+ </div>
+</div>
+
+</div>
+<label>PDF belgeler</label><div class="filebox">PDF dosyalarını buraya ekleme alanı<br><small>Ek protokol · İmzalı sözleşme · Diğer belgeler</small></div>
+<div class="row between" style="margin-top:14px;gap:10px">
+<button class="btn" id="exportDeliveryPdfBtn" type="button">Tüm Evrakı PDF’e Dönüştür</button>
+<button class="btn primary" id="saveFinalDeliveryBtn" type="button">Teslimi Tamamla</button>
+</div>
+</div></section>
+<section id="surveys" class="page hidden">
+<h1>Mağaza Röleveleri</h1><p class="sub">Mağazaya bağlı PDF arşivi ve revizyon geçmişi.</p>
+<div class="panel"><label>Mağaza seç</label><select id="surveyStore"></select>
+<h2 style="margin-top:20px">Belge kategorileri</h2>
+<div class="formgrid">
+<div class="card"><b>Mimari Röleve</b><p class="muted">Yalnızca PDF · Önceki sürümler korunur</p><input type="file" id="surveyArchitectural" accept="application/pdf,.pdf"></div>
+<div class="card"><b>Elektrik</b><p class="muted">Yalnızca PDF · Revizyon geçmişi</p><input type="file" id="surveyElectrical" accept="application/pdf,.pdf"></div>
+<div class="card"><b>Raf</b><p class="muted">Yalnızca PDF · Revizyon geçmişi</p><input type="file" id="surveyShelving" accept="application/pdf,.pdf"></div>
+<div class="card"><b>Yerleşim</b><p class="muted">Yalnızca PDF · Revizyon geçmişi</p><input type="file" id="surveyLayout" accept="application/pdf,.pdf"></div>
+</div>
+<h2 style="margin-top:20px">Belge arşivi / revizyon geçmişi</h2>
+<div class="tablewrap"><table><thead><tr><th>Mağaza</th><th>Belge türü</th><th>Dosya adı</th><th>Yükleme tarihi</th><th>Sürüm</th></tr></thead><tbody id="surveyArchiveRows"><tr><td colspan="5" style="text-align:center">Henüz bu oturumda belge seçilmedi.</td></tr></tbody></table></div>
+<div class="notice">Fotoğraf ve video alanı yoktur. MGM Asistanı taranan PDF belgeleri yükler. Bu prototipte dosyalar sunucuya aktarılmaz; kalıcı arşiv için uygulamanın dosya depolamasına bağlanması gerekir.</div></div>
+</section>
+<section id="warranty" class="page hidden">
+<h1>Garanti Takip</h1><p class="sub">187 mağazanın tamamı ana listede yer alır. Geçmiş mağazaların tüm evrakları geriye dönük yüklenmez; yalnızca mevcut kaynak tablodaki garanti durumu başlangıç bilgisi olarak kullanılır.</p>
+<div class="row" style="margin:8px 0 16px">
+<span class="tag" id="warrantyTotalCount">Toplam mağaza: 187</span>
+<span class="tag" id="warrantyActiveCount">Tabloda garantisi devam eden: 42</span>
+<span class="tag gray" id="warrantyExpiredCount">Tabloda 2 yılı dolmuş: 145</span>
+</div>
+<div class="row between" style="margin-bottom:12px">
+<input id="warrantySearch" placeholder="Mağaza kodu veya adı ara…" style="max-width:420px">
+<select id="warrantyStatusFilter" style="max-width:230px">
+<option value="all">Tüm mağazalar</option>
+<option value="active">Garantisi devam eden (42)</option>
+<option value="expired">Tabloda 2 yılı dolmuş (145)</option>
+</select>
+</div>
+<div class="panel">
+<h2>187 Mağaza Garanti Listesi</h2>
+<div class="tablewrap"><table><thead><tr><th>Sıra</th><th>Mağaza kodu</th><th>Mağaza adı</th><th>Kaynak tablodaki durum</th><th>2 yıl dolum tarihi</th><th>Kalan gün</th></tr></thead><tbody id="warrantyAllRows"></tbody></table></div>
+<p class="muted" style="margin-top:10px">42 mağazanın bitiş tarihi ve kalan gün bilgileri kaynak tablodan alınmıştır. Diğer 145 mağaza tabloda “2 yıl doldu” olarak işaretlidir. Yeni mağazalarda garanti başlangıcı kesin teslim tarihi üzerinden hesaplanır.</p>
+</div>
+<div class="panel" style="margin-top:15px">
+<h2>Yeni Mağaza Garanti / Arıza Kaydı</h2>
+<div class="formgrid">
+<div><label>Mağaza</label><select id="faultStore"></select></div>
+<div><label>İlgili firma</label><select id="faultFirm"><option>Firma seçiniz</option></select></div>
+<div><label>Garanti değerlendirmesi</label><select><option>Değerlendirme bekliyor</option><option>Garanti kapsamında</option><option>Garanti kapsamı dışında</option></select></div>
+<div><label>İşlem durumu</label><select id="faultStatus"><option>Yeni</option><option>Firmaya bildirildi</option><option>Tamamlandı</option></select></div>
+<div><label>Firma müdahale tarihi</label><input id="faultInterventionDate" type="date"></div>
+</div>
+<label>Arıza / sorun açıklaması</label><textarea id="faultDescription" rows="3"></textarea>
+<label>Tamamlanma notu</label><textarea id="faultCompletionNote" rows="2"></textarea>
+<h2 style="margin-top:18px">Garanti kontrol dönemleri</h2>
+<div class="row"><span class="tag gray">6. ay kontrolü</span><span class="tag gray">12. ay kontrolü</span><span class="tag gray">18. ay kontrolü</span><span class="tag gray">24. ay garanti bitişi</span></div>
+<p class="muted">Yeni mağazalarda kontrol tarihleri kesin teslim tarihinden hesaplanır. Kontrol sonuçları ve arıza kayıtları kalıcı uygulamada mağaza dosyasında saklanmalıdır.</p>
+<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" onclick="alert('Demo: Arıza kaydı gerçek veritabanına kaydedilmez.')">Arıza Kaydı Oluştur</button></div>
+</div>
+</section>
+<footer>Bu çalışma tıklanabilir ekran prototipidir. Kalıcı veri tabanı, kullanıcı girişi ve dosya saklama henüz bağlı değildir.</footer>
+</main></div>
+<script>
+// Ana menü geçişlerini diğer form kodlarından bağımsız ve mobil dokunmaya dayanıklı başlat.
+document.addEventListener('DOMContentLoaded', () => {
+  const menu = document.getElementById('nav');
+  if (!menu) return;
+  menu.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-page]');
+    if (!button || !menu.contains(button)) return;
+    const targetId = button.dataset.page;
+    const targetPage = document.getElementById(targetId);
+    if (!targetPage) return;
+    menu.querySelectorAll('button[data-page]').forEach(item => item.classList.toggle('active', item === button));
+    document.querySelectorAll('main .page').forEach(page => page.classList.toggle('hidden', page !== targetPage));
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, { passive: true });
+});
+const newStores = [];
+const stores = [{"code": "7585", "name": "ANKARA CADDESİ / AKSARAY", "elevator": false}, {"code": "7621", "name": "ARMUTLU / NİĞDE", "elevator": false}, {"code": "7616", "name": "BOR / NİĞDE", "elevator": false}, {"code": "7599", "name": "BULVAR / AKSARAY", "elevator": true}, {"code": "7594", "name": "BÜYÜK BÖLCEK / AKSARAY", "elevator": false}, {"code": "7625", "name": "DERE / NİĞDE", "elevator": true}, {"code": "7593", "name": "ELÇİBEY / AKSARAY", "elevator": false}, {"code": "7607", "name": "EREĞLİ KAPI /AKSARAY", "elevator": true}, {"code": "7609", "name": "ESKİL / AKSARAY", "elevator": false}, {"code": "7590", "name": "FATİH / AKSARAY", "elevator": true}, {"code": "7620", "name": "FERTEK YOLU / NİĞDE", "elevator": true}, {"code": "7597", "name": "HASANDAĞI / AKSARAY", "elevator": false}, {"code": "7598", "name": "HASSAS / AKSARAY", "elevator": false}, {"code": "7608", "name": "HASTANE / AKSARAY", "elevator": true}, {"code": "7634", "name": "KALEÖNÜ / NİĞDE", "elevator": true}, {"code": "7615", "name": "KAYABAŞI / NİĞDE", "elevator": true}, {"code": "7612", "name": "NİĞDE \ NİĞDE", "elevator": true}, {"code": "7603", "name": "PINAR / AKSARAY", "elevator": false}, {"code": "7595", "name": "RAMAZAN AKBULUT / AKSARAY", "elevator": true}, {"code": "7588", "name": "SEBİL/AKSARAY", "elevator": false}, {"code": "7605", "name": "SOMUNCUBABA / AKSARAY", "elevator": true}, {"code": "7637", "name": "ULUKIŞLA / NİĞDE", "elevator": false}, {"code": "7640", "name": "YEŞİLOVA-Ş.KOÇHİSAR / ANKARA", "elevator": true}, {"code": "7601", "name": "ZAFER / AKSARAY", "elevator": false}, {"code": "7664", "name": "ŞİRİNEVLER / NİĞDE", "elevator": true}, {"code": "7669", "name": "ÖZBELDE / NİĞDE", "elevator": true}, {"code": "7673", "name": "ACIGÖL / NEVŞEHİR", "elevator": true}, {"code": "7733", "name": "AYDINLIKEVLER / NİĞDE (B)", "elevator": true}, {"code": "7757", "name": "GÜLAĞAÇ / AKSARAY", "elevator": true}, {"code": "7956", "name": "NAKKAS / AKSARAY", "elevator": false}, {"code": "7999", "name": "SULTANHANI \ AKSARAY", "elevator": false}, {"code": "8130", "name": "PAŞACIK / AKSARAY", "elevator": true}, {"code": "8135", "name": "AĞAÇÖREN / AKSARAY", "elevator": true}, {"code": "8243", "name": "ÇİFTLİK / NİĞDE", "elevator": false}, {"code": "8318", "name": "ŞAHİNALİ / NİĞDE", "elevator": true}, {"code": "8443", "name": "YENİMAHALLE / BOR / NİĞDE", "elevator": false}, {"code": "8790", "name": "KAMPUS / NİĞDE", "elevator": false}, {"code": "8805", "name": "YUNUSEMRE / ORTAKOY", "elevator": true}, {"code": "A120", "name": "ŞAMLI / AKSARAY", "elevator": true}, {"code": "A216", "name": "ULUIRMAK / AKSARAY", "elevator": false}, {"code": "B032", "name": "ZİRVEKENT / AKSARAY", "elevator": false}, {"code": "B034", "name": "KOLEJ / AKSARAY", "elevator": false}, {"code": "B191", "name": "MEHMETAKİF / AKSARAY", "elevator": false}, {"code": "B280", "name": "BAHÇELİEVLER / NİĞDE", "elevator": true}, {"code": "B664", "name": "ERENLER / AKSARAY", "elevator": false}, {"code": "B754", "name": "KÜLTÜRPARK / AKSARAY", "elevator": false}, {"code": "B849", "name": "KURTULUŞ / AKSARAY", "elevator": false}, {"code": "B850", "name": "ŞELALE / AKSARAY", "elevator": false}, {"code": "C305", "name": "SİTELER / AKSARAY", "elevator": false}, {"code": "C418", "name": "PRESTİJ / AKSARAY", "elevator": false}, {"code": "C502", "name": "KILIÇASLAN / AKSARAY", "elevator": true}, {"code": "D066", "name": "HALİSDEMİR / NİĞDE", "elevator": true}, {"code": "D095", "name": "GENÇOSMAN / AKSARAY", "elevator": true}, {"code": "D116", "name": "DÖRTYOL / AKSARAY", "elevator": false}, {"code": "D127", "name": "ÇARŞI / ORTAKÖY / AKSARAY", "elevator": true}, {"code": "D138", "name": "TERMİNAL / BOR / NİĞDE", "elevator": true}, {"code": "D762", "name": "PALMİYE / AKSARAY", "elevator": false}, {"code": "D835", "name": "DAĞILGAN / AKSARAY", "elevator": false}, {"code": "D834", "name": "İSTİKLAL / Ş.KOÇHİSAR", "elevator": true}, {"code": "D907", "name": "ŞİFAHANE / AKSARAY", "elevator": false}, {"code": "D984", "name": "ERAS / AKSARAY", "elevator": true}, {"code": "G301", "name": "SALIPAZARI / AKSARAY", "elevator": false}, {"code": "G343", "name": "LALEBAĞLARI / AKSARAY", "elevator": true}, {"code": "G760", "name": "NİĞDEEVLERİ / NİĞDE", "elevator": true}, {"code": "H346", "name": "YEŞİLBURÇ / NİĞDE", "elevator": true}, {"code": "H516", "name": "ZİNCİRİYE / AKSARAY", "elevator": false}, {"code": "H540", "name": "ÖĞRETMENEVİ / AKSARAY", "elevator": false}, {"code": "H629", "name": "TAPDUK EMRE \ AKSARAY (B)", "elevator": false}, {"code": "H666", "name": "MAKAS / AKSARAY", "elevator": false}, {"code": "H674", "name": "KAYMAKLI / NEVŞEHİR", "elevator": false}, {"code": "H675", "name": "KÜÇÜKEV / NİĞDE", "elevator": true}, {"code": "J480", "name": "ÇAMARDI / NİĞDE", "elevator": true}, {"code": "V256", "name": "23 NİSAN/KULU", "elevator": false}, {"code": "J502", "name": "YAĞPAZARI / AKSARAY", "elevator": false}, {"code": "J660", "name": "EFENDİBEY / NİĞDE", "elevator": true}, {"code": "J703", "name": "AMASYOLU / NİĞDE", "elevator": true}, {"code": "J702", "name": "İLHANLI / NİĞDE", "elevator": false}, {"code": "J980", "name": "SAĞLIK / AKSARAY", "elevator": true}, {"code": "K079", "name": "ESKİ SARAY / NİĞDE", "elevator": true}, {"code": "V257", "name": "KIBRIS CAD.-KULU/KONYA", "elevator": true}, {"code": "K413", "name": "DEMİRCİ / AKSARAY", "elevator": true}, {"code": "V277", "name": "MİMAR SİNAN / EREĞLİ / KONYA", "elevator": false}, {"code": "K812", "name": "ORTAKÖY / AKSARAY", "elevator": true}, {"code": "L171", "name": "SARIYAHŞİ / AKSARAY", "elevator": true}, {"code": "L182", "name": "ISTASYON / BOR / NIGDE", "elevator": true}, {"code": "L327", "name": "ÖZYURT / ÇİFTLİK / NİĞDE", "elevator": true}, {"code": "L372", "name": "KALE / Ş.KOÇHİSAR", "elevator": true}, {"code": "L352", "name": "HÜKÜMET MEYDANI /BOR/NİĞDE", "elevator": true}, {"code": "L393", "name": "BAŞARAN / ŞEREFLİKOÇHİSAR / AN", "elevator": true}, {"code": "L587", "name": "VADİ / GÜZELYURT / AKSARAY", "elevator": true}, {"code": "V292", "name": "BESTEKAR / EREĞLİ / KONYA", "elevator": false}, {"code": "L974", "name": "İSTANBUL EVLERİ / AKSARAY", "elevator": false}, {"code": "V268", "name": "ULUS / KARAPINAR / KONYA", "elevator": false}, {"code": "O131", "name": "ALTINSOY / AKSARAY", "elevator": false}, {"code": "O152", "name": "HALICI / SULTANHANI /AKSARAY", "elevator": true}, {"code": "V269", "name": "İNÖNÜ / KARAPINAR / KONYA", "elevator": true}, {"code": "O257", "name": "ALPARSLAN / AKSARAY", "elevator": false}, {"code": "V285", "name": "ŞEHİT ALİ AKSU/ EREĞLİ / KONYA", "elevator": false}, {"code": "O459", "name": "DİVA / AKSARAY", "elevator": true}, {"code": "O552", "name": "SANCILIBABA / AKSARAY", "elevator": true}, {"code": "V293", "name": "YILDIRIM / EREĞLİ / KONYA", "elevator": false}, {"code": "V258", "name": "YÜZBAŞI VAROL-KULU/KONYA", "elevator": true}, {"code": "V259", "name": "CAMİKEBİR-KULU/KONYA", "elevator": false}, {"code": "P191", "name": "Ş.KOÇHİSAR / ANKARA", "elevator": true}, {"code": "P231", "name": "FATİH SULTAN MEHMET / NİĞDE", "elevator": false}, {"code": "P268", "name": "TAŞPAZAR /AKSARAY", "elevator": true}, {"code": "P258", "name": "SAZLICA /NİĞDE", "elevator": true}, {"code": "P056", "name": "MUSTAFA DEMİR /DERİNKUYU", "elevator": true}, {"code": "P496", "name": "TURGUT AKÇAY / AKSARAY", "elevator": false}, {"code": "P554", "name": "EREN BULBUL / NİĞDE", "elevator": true}, {"code": "P668", "name": "MUSTAFA KEMAL / AKSARAY", "elevator": false}, {"code": "P842", "name": "PARK /ŞEREFLİKOÇHİSAR", "elevator": true}, {"code": "P839", "name": "YENİKENT / AKSARAY", "elevator": true}, {"code": "V260", "name": "BEREKET/KULU", "elevator": true}, {"code": "Q587", "name": "KEMERHİSAR / BOR /NİĞDE", "elevator": true}, {"code": "Q680", "name": "YAZIHÜYÜK / DERİNKUYU", "elevator": false}, {"code": "Q972", "name": "TACİN / AKSARAY", "elevator": true}, {"code": "V294", "name": "ARPACI/EREĞLİ", "elevator": true}, {"code": "V261", "name": "SUBAŞI-KULU / KONYA", "elevator": true}, {"code": "V262", "name": "AYYILDIZ-KULU/KONYA", "elevator": false}, {"code": "R602", "name": "BAHÇESARAY / AKSARAY", "elevator": true}, {"code": "R623", "name": "ZÜBEYDE HANIM / NİĞDE", "elevator": true}, {"code": "R634", "name": "ÇAYIRLIK / ACIGÖL / NEVŞEHİR", "elevator": true}, {"code": "R739", "name": "PAMUCAK / AKSARAY", "elevator": false}, {"code": "R768", "name": "100.YIL / AKSARAY", "elevator": true}, {"code": "R733", "name": "ECZANELERCADDESİ / NİĞDE", "elevator": false}, {"code": "V286", "name": "ÇİMENLİK/EREĞLİ", "elevator": true}, {"code": "R604", "name": "ALİ HOCA ACIGÖL / NEVŞEHİR", "elevator": false}, {"code": "T060", "name": "BATIKENT / AKSARAY", "elevator": true}, {"code": "T084", "name": "MELENDİZ / ÇİFTLİK / NİĞDE", "elevator": false}, {"code": "T100", "name": "İPEKYOLU / ESKİL", "elevator": true}, {"code": "T136", "name": "BALCI / ORTAKOY", "elevator": true}, {"code": "T137", "name": "PLEVNE / ORTAKÖY", "elevator": false}, {"code": "T159", "name": "IHLARA / AKSARAY", "elevator": true}, {"code": "V278", "name": "OTOGAR /EREĞLİ/KONYA", "elevator": true}, {"code": "T186", "name": "HACILAR HARMANI / AKSARAY", "elevator": true}, {"code": "V270", "name": "TAHTAKALE/KARAPINAR/KONYA", "elevator": true}, {"code": "V279", "name": "BELEDİYE/EREĞLİ/KONYA", "elevator": true}, {"code": "T480", "name": "EVREN / ANKARA", "elevator": true}, {"code": "V263", "name": "KONYAYOLU-KULU/ KONYA", "elevator": true}, {"code": "T699", "name": "ALTUNHİSAR / NİĞDE", "elevator": false}, {"code": "T785", "name": "TOROSLAR/ULUKIŞLA", "elevator": true}, {"code": "T920", "name": "MELENKÖY / DERİNKUYU", "elevator": true}, {"code": "U073", "name": "CEZAEVİ / AKSARAY", "elevator": false}, {"code": "V295", "name": "AKSUNGUR / EREĞLİ / KONYA", "elevator": false}, {"code": "V287", "name": "ETİ MAHALLESİ / EREĞLİ /KONYA", "elevator": false}, {"code": "U712", "name": "COĞLAKİ/AKSARAY", "elevator": true}, {"code": "U736", "name": "İSMAİLAĞA/AKSARAY", "elevator": true}, {"code": "U763", "name": "YİĞİTLER / AKSARAY", "elevator": true}, {"code": "U779", "name": "HACI ALİ PAŞA / ORTAKÖY", "elevator": true}, {"code": "U856", "name": "19 MAYIS/NİĞDE", "elevator": true}, {"code": "V272", "name": "DESTAN / KARAPINAR", "elevator": false}, {"code": "V296", "name": "HACI MUTAHİR / EREĞLİ / KONYA", "elevator": false}, {"code": "U968", "name": "ACEM / AKSARAY", "elevator": false}, {"code": "V297", "name": "HALKAPINAR/KONYA", "elevator": false}, {"code": "V267", "name": "ADALET / KARAPINAR / KONYA", "elevator": false}, {"code": "V291", "name": "ANAFARTALAR / EREĞLİ / KONYA", "elevator": true}, {"code": "V290", "name": "ATAKENT / EREĞLİ", "elevator": false}, {"code": "V288", "name": "BARBAROS / EREĞLİ / KONYA", "elevator": false}, {"code": "V276", "name": "CAHİ CAD. / EREĞLİ / KONYA", "elevator": false}, {"code": "V273", "name": "EREĞLİ / KONYA", "elevator": false}, {"code": "V255", "name": "GÖKHANÖZGÜR-KULU/KONYA", "elevator": true}, {"code": "V274", "name": "ITFAIYE / EREGLI / KONYA", "elevator": false}, {"code": "V264", "name": "KARAPINAR / KONYA", "elevator": false}, {"code": "V253", "name": "KEMALİYE-KULU/KONYA", "elevator": true}, {"code": "V252", "name": "KULU-KULU/KONYA", "elevator": true}, {"code": "V254", "name": "MANOLYA / KULU", "elevator": true}, {"code": "V281", "name": "MEYDANBAŞI / EREĞLİ / KONYA", "elevator": true}, {"code": "V265", "name": "SANDIKLI / KARAPINAR / KONYA", "elevator": true}, {"code": "V266", "name": "SULTANIYE / KARAPINAR / KONYA", "elevator": false}, {"code": "V275", "name": "TÜRKMENKÖYÜ CAD. / EREĞLİ / KO", "elevator": true}, {"code": "V280", "name": "UĞUR MUMCU / EREĞLİ / KONYA", "elevator": true}, {"code": "V283", "name": "VATAN CAD. / EREĞLİ / KONYA", "elevator": false}, {"code": "V284", "name": "ZİYAGÖKALP / EREĞLİ / KONYA", "elevator": false}, {"code": "V289", "name": "ÜÇGÖZ / EREGLİ / KONYA", "elevator": true}, {"code": "V282", "name": "İVRİZ YOLU / EREĞLİ / KONYA", "elevator": false}, {"code": "V545", "name": "TURGUT ÖZAL / GÜLAĞAÇ (B)", "elevator": false}, {"code": "V941", "name": "ALAGÖZLÜ/EREĞLİ", "elevator": true}, {"code": "V964", "name": "UYGULAMA / AKSARAY", "elevator": true}, {"code": "V993", "name": "ÇATALÇEŞME / ACIGÖL", "elevator": true}, {"code": "Y437", "name": "ARATOL / AKSARAY", "elevator": false}, {"code": "Y443", "name": "DERİNKUYU / NEVŞEHİR", "elevator": true}, {"code": "Y586", "name": "STADYUM /EREĞLİ", "elevator": false}, {"code": "Y603", "name": "YEŞİLGÖLCÜK/NİĞDE", "elevator": false}, {"code": "Y621", "name": "KIRBAĞLARI / NİĞDE", "elevator": false}, {"code": "Y622", "name": "PAZARYERİ /ORTAKÖY", "elevator": true}, {"code": "Y810", "name": "EMİRGAZİ / KONYA", "elevator": false}];
+
+const activeWarrantyStores = [{"code": "V287", "name": "ETİ MAHALLESİ / EREĞLİ /KONYA", "expiry": "26.12.2026", "remainingDays": 7}, {"code": "U712", "name": "COĞLAKİ/AKSARAY", "expiry": "09.01.2027", "remainingDays": 21}, {"code": "U736", "name": "İSMAİLAĞA/AKSARAY", "expiry": "13.01.2027", "remainingDays": 25}, {"code": "U763", "name": "YİĞİTLER / AKSARAY", "expiry": "01.02.2027", "remainingDays": 44}, {"code": "U779", "name": "HACI ALİ PAŞA / ORTAKÖY", "expiry": "06.02.2027", "remainingDays": 49}, {"code": "U856", "name": "19 MAYIS/NİĞDE", "expiry": "10.03.2027", "remainingDays": 81}, {"code": "V272", "name": "DESTAN / KARAPINAR", "expiry": "21.04.2027", "remainingDays": 123}, {"code": "V296", "name": "HACI MUTAHİR / EREĞLİ / KONYA", "expiry": "21.04.2027", "remainingDays": 123}, {"code": "U968", "name": "ACEM / AKSARAY", "expiry": "24.04.2027", "remainingDays": 126}, {"code": "V297", "name": "HALKAPINAR/KONYA", "expiry": "27.05.2027", "remainingDays": 159}, {"code": "V267", "name": "ADALET / KARAPINAR / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V291", "name": "ANAFARTALAR / EREĞLİ / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V290", "name": "ATAKENT / EREĞLİ", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V288", "name": "BARBAROS / EREĞLİ / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V276", "name": "CAHİ CAD. / EREĞLİ / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V273", "name": "EREĞLİ / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V255", "name": "GÖKHANÖZGÜR-KULU/KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V274", "name": "ITFAIYE / EREGLI / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V264", "name": "KARAPINAR / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V253", "name": "KEMALİYE-KULU/KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V252", "name": "KULU-KULU/KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V254", "name": "MANOLYA / KULU", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V281", "name": "MEYDANBAŞI / EREĞLİ / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V265", "name": "SANDIKLI / KARAPINAR / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V266", "name": "SULTANIYE / KARAPINAR / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V275", "name": "TÜRKMENKÖYÜ CAD. / EREĞLİ / KO", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V280", "name": "UĞUR MUMCU / EREĞLİ / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V283", "name": "VATAN CAD. / EREĞLİ / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V284", "name": "ZİYAGÖKALP / EREĞLİ / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V289", "name": "ÜÇGÖZ / EREGLİ / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V282", "name": "İVRİZ YOLU / EREĞLİ / KONYA", "expiry": "01.06.2027", "remainingDays": 164}, {"code": "V545", "name": "TURGUT ÖZAL / GÜLAĞAÇ (B)", "expiry": "22.09.2027", "remainingDays": 277}, {"code": "V941", "name": "ALAGÖZLÜ/EREĞLİ", "expiry": "08.01.2028", "remainingDays": 385}, {"code": "V964", "name": "UYGULAMA / AKSARAY", "expiry": "02.02.2028", "remainingDays": 410}, {"code": "V993", "name": "ÇATALÇEŞME / ACIGÖL", "expiry": "16.02.2028", "remainingDays": 424}, {"code": "Y437", "name": "ARATOL / AKSARAY", "expiry": "11.06.2028", "remainingDays": 540}, {"code": "Y443", "name": "DERİNKUYU / NEVŞEHİR", "expiry": "24.06.2028", "remainingDays": 553}, {"code": "Y586", "name": "STADYUM /EREĞLİ", "expiry": "23.07.2028", "remainingDays": 582}, {"code": "Y603", "name": "YEŞİLGÖLCÜK/NİĞDE", "expiry": "04.08.2028", "remainingDays": 594}, {"code": "Y621", "name": "KIRBAĞLARI / NİĞDE", "expiry": "13.08.2028", "remainingDays": 603}, {"code": "Y622", "name": "PAZARYERİ /ORTAKÖY", "expiry": "17.08.2028", "remainingDays": 607}, {"code": "Y810", "name": "EMİRGAZİ / KONYA", "expiry": "01.12.2028", "remainingDays": 713}];
+const firms=["A.K.B İnşaat Ltd. Şti.", "Alevcan İnşaat Otomativ San. Tic. A.Ş.", "Ark Konsept Yapı Tas. Ve İnş. Nak. Gıda Tem. Hay. İth. İhr. San. Tic.", "Aron Metal San. Ve Tic. A.Ş", "Davran Proje Elk. İnş. İth.İhr.İç ve Dış Tic. Ltd.Şti.", "Demrol İnşaat Taahh. Tarım San. Ve Ticaret Ltd.Şti.", "Dil-Sa Tekstil İnş. Nak. Tar. Ürün Hayvan San. Tic. Ltd. Şti.", "Doğanoğlu Mimarlık Mühendislik İnş. Nak. Tur. San.Ve Tic.Ltd.Şti.", "Doruk T Yapı İnşaat Taahhüt Turizm Ticaret ltd. şti.", "Eba İnşaat Yapı Tasarım Dekorasyon", "Ege Duru Kimya San Ve Tic. Ltd. Şti", "Egehan Mim. İnş.Taahh.Müh.Müş.Dan.San. Ve Tic. Ltd.Şti.", "Enes Grup Mimarlık Dış Ticaret A.Ş.", "ERA Teknik Yapı İnşaat Ltd.Şti.", "Ersay Mimarlık ve Taahhüt Hizm. Ltd. Şti.", "Fanez İnşaat Ltd.Şti.", "FSMK Kuzey İç Mimarlık Ticaret Ltd.Şti.", "Gazi Alüminyum İnşaat Metal Plastik İth. İhr.San.ve Tic.Ltd. Şti.", "Güncel Mekanik Ve Yapı Tasarım Tic Ve San.Ltd.Şti.", "Gtech Yapı Elektrik Sanayi Ve Ticaret Ltd. Şti.", "Hancılar Dekorasyon İnş. San. Ve Tic. Ltd. Şti.", "HMY Mimarlık Mühendislik İnşaat Sanayi ve Ticaret Limited Şirketi", "İmy Tarım Ürünleri İnşaat Gıda Turizm Sanayi Ticaret Limitet Şirketi", "Kuryap Mühendislik İnşaat Gıda Bilişim Turizm Yayıncılık Tekstil San. Ve Tic. Ltd. Şti.", "LTO Tiryakioğlu İnşaat Tasarım Mimarlık Gıda Sanayi ve Tic.Ltd.Şti.", "Malatya Çeker İnşaat Enerji Madencilik Petrol Otomotiv Hayvancılık Nakl.San.Ve Tic.Ltd.Şti.", "MC Yapı Dekorasyon İnş. Turz. Ve Nak. Tic. Ltd. Şti.", "Onaran Elektrik Mühendislik İnş. Taahhüt San.Ve Tic.Ltd.Şti.", "Orjin İnşaat Gıda Reklam Müh. Tic.Ltd. Şti.", "Özer Proje Mimarlık Ve Dış Ticaret A.Ş.", "Vera Dekorasyon Ve Yapı İşleri Sanayi Ve Ticaret Ltd.Şti.", "Yapıtech Bilg İnş. Tur. San. Ve Tic. Ltd. Şti.", "YST İnşaat San. Tic.Ltd.Şti."];
+const mgmNames=["Hakan Aşıkoğlu", "Abdulvahap Özer"];
+const smNames=["Samet Semiz", "Metin İpek", "Mustafa Ünal"];
+const bsNames=["Mahir Özbay", "Cüneyt Doğan", "Veysel Görgülü", "Uğur Erdal", "Sedef Ünver", "Erdem Evirgen", "Yasin Çeviker", "Emrak Yumuşak", "Emre Sevinç", "Seyfullah Eker", "Murat Battal", "Yusuf Bozdağ", "Engin Kıza", "Ömer Ünsal", "Şevki Özdemir", "Ramazan Erdoğan", "Hasan Karababa", "Mustafa Duyar", "Musa Altuntepe", "Sezer Aygün"];
+function fillSelect(id,arr,first="Seçiniz"){const el=document.getElementById(id);if(el)el.innerHTML=`<option value="">${first}</option>`+arr.map(v=>`<option>${v}</option>`).join('')}
+fillSelect("firmSelect",firms,"Yüklenici firma seçiniz");
+fillSelect("deliveryFirm",firms,"Yüklenici firma seçiniz");
+fillSelect("faultFirm",firms,"Firma seçiniz");
+fillSelect("deliveryMgm",mgmNames,"MGM seçiniz");
+fillSelect("deliverySm",smNames,"SM seçiniz");
+fillSelect("deliveryBs",bsNames,"BS seçiniz");
+const storeOptionsHtml=stores.map(s=>`<option value="${s.code}">${s.code} – ${s.name}</option>`).join('');
+const surveyStoreEl=document.getElementById("surveyStore");
+if(surveyStoreEl)surveyStoreEl.innerHTML='<option value="">Yeni mağaza seçiniz</option>';
+const faultStoreEl=document.getElementById("faultStore");
+if(faultStoreEl)faultStoreEl.innerHTML=storeOptionsHtml;
+
+const rows=document.getElementById('storeRows');
+function renderStores(){
+ const q=document.getElementById('searchStore').value.toLocaleLowerCase('tr');
+ const f=document.getElementById('elevFilter').value;
+ rows.innerHTML='';
+ stores.forEach((s,i)=>{
+  if((s.code+' '+s.name).toLocaleLowerCase('tr').includes(q)&&(f==='all'||s.elevator)){
+   const tr=document.createElement('tr');
+   tr.innerHTML=`<td>${i+1}</td><td><b>${s.code}</b></td><td>${s.name}</td><td><span class="tag ${s.elevator?'':'gray'}">${s.elevator?'VAR':'YOK'}</span></td>`;
+   rows.appendChild(tr);
+  }
+ });
+ if(!rows.children.length)rows.innerHTML='<tr><td colspan="4">Kayıt bulunamadı.</td></tr>';
+}
+document.getElementById('searchStore').addEventListener('input',renderStores);document.getElementById('elevFilter').addEventListener('change',renderStores);
+function fillStoreSelect(id){const el=document.getElementById(id);if(el)el.innerHTML=stores.map(s=>`<option value="${s.code}">${s.code} – ${s.name}</option>`).join('')}
+fillStoreSelect("faultStore");
+function refreshSurveyStoreSelect(){
+ const el=document.getElementById("surveyStore");
+ if(!el)return;
+ const current=el.value;
+ el.innerHTML='<option value="">Yeni mağaza seçiniz</option>'+newStores.map(st=>`<option value="${st.code}">${st.code} – ${st.name}</option>`).join('');
+ if(current && newStores.some(st=>st.code===current))el.value=current;
+}
+
+function refreshAllStoreLists(){
+ refreshSurveyStoreSelect();
+ const faultStoreEl=document.getElementById('faultStore');
+ if(faultStoreEl){
+  const current=faultStoreEl.value;
+  faultStoreEl.innerHTML='<option value="">Mağaza seçiniz</option>'+stores.map(st=>`<option value="${st.code}">${st.code} – ${st.name}</option>`).join('');
+  if(current && stores.some(st=>st.code===current))faultStoreEl.value=current;
+ }
+ const totalLabel=document.getElementById('storeTotalLabel');
+ const elevatorLabel=document.getElementById('storeElevatorLabel');
+ if(totalLabel)totalLabel.textContent=stores.length+' toplam mağaza';
+ if(elevatorLabel)elevatorLabel.textContent=stores.filter(st=>st.elevator).length+' asansörlü mağaza';
+ const total=document.getElementById('totalStoresCount');
+ if(total)total.textContent=stores.length;
+}
+let pendingDeliveryStore=null;
+document.getElementById('showQuickStoreForm')?.addEventListener('click',()=>{
+ document.getElementById('quickStoreForm').classList.toggle('hidden');
+});
+document.getElementById('cancelQuickStoreBtn')?.addEventListener('click',()=>{
+ document.getElementById('quickStoreForm').classList.add('hidden');
+});
+document.getElementById('quickAddStoreBtn')?.addEventListener('click',()=>{
+ const code=document.getElementById('quickStoreCode').value.trim().toLocaleUpperCase('tr');
+ const name=document.getElementById('quickStoreName').value.trim().toLocaleUpperCase('tr');
+ const elevator=document.getElementById('quickStoreElevator').value==='true';
+ const msg=document.getElementById('quickStoreMessage');
+ if(!code||!name){msg.textContent='Mağaza kodu ve adı zorunludur.';return;}
+ if(stores.some(st=>st.code.toLocaleUpperCase('tr')===code)){msg.textContent='Bu mağaza kodu zaten kayıtlı. Yeni mağaza kodunu kontrol et.';return;}
+ pendingDeliveryStore={code,name,elevator};
+ document.getElementById('deliveryStoreSummary').textContent=code+' – '+name+' (kesin teslim onayı bekliyor)';
+ document.getElementById('quickStoreForm').classList.add('hidden');
+ msg.textContent='Mağaza bilgileri teslim formuna alındı. Kesin teslim onaylandığında Mağazalar, Röleve ve Garanti listelerine otomatik eklenecek.';
+});
+// Mağaza listesine ekleme, yalnızca tüm taraflar kesin kabul verdiğinde onay akışından yapılır.
+
+
+const deliveryItems=["SAYAÇ VE PANOSU TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ELEKTRİK DAĞITIM PANOSU TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "TOPRAKLAMA SİSTEMİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "İÇ VE DIŞ AYDINLATMA SİSTEMİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ANAHTAR VE PRİZLER TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "UPS VE DATA HATLARI TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "TELEFON VE MODEM HATTI TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ELEKTRİK İŞLERİ TAKİP PROSEDÜRÜ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ALÇIPAN İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "TAŞYÜNÜ ASMA TAVAN TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ALÜMİNYUM İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "DEPO İÇ VE DIŞ KAPISI TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "DEMİR RAMPA TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "DEMİR DÖNER MERDİVEN TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "DEMİR SAC KAPLAMA İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "BUZDOLABI MENFEZİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "TESİSAT İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "VİTRİFİYE VE ARMATÜR MALZEMELERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ZEMİN KAPLAMA İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "BOYA İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "YÜK LİFTİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "RAF, DUVAR KAPLAMA VE REKLAM İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "KASA BANKOSU MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "REGÜLATÖR MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "ISITMA VE SOĞUTMA SİSTEMİ MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "GÜVENLİK SİSTEMİ MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "MAĞAZA BUZDOLABI MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "JENERATÖRÜN ALIM VE MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "MUTFAK MODÜLÜ MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "DIŞ CEPHE KOMPOZİT PANEL TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "MAĞAZA TEMİZLİĞİ YAPILMIŞTIR."];
+document.getElementById('checks').innerHTML=deliveryItems.map((n,i)=>`<div class="check"><b>${i+1}.</b><div class="item-title">${n}</div><div class="item-choice"><label><input type="radio" name="item${i}" value="Evet"> Evet</label><label><input type="radio" name="item${i}" value="Hayır"> Hayır</label></div><textarea id="itemNote${i}" rows="1" placeholder="Açıklama / eksik iş"></textarea></div>`).join('');
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(b.dataset.page).classList.remove('hidden');window.scrollTo(0,0)}));
+
+function renderInitialWarrantyStores(){
+ let activeByCode=new Map(activeWarrantyStores.map(s=>[s.code,s]));
+ const dash=document.getElementById('dashboardWarrantyRows');
+ if(dash){
+  dash.innerHTML=activeWarrantyStores.map(s=>`<tr><td><b>${s.code}</b></td><td>${s.name}</td><td>${s.expiry}</td><td>${s.remainingDays}</td></tr>`).join('');
+ }
+ const a=document.getElementById('activeWarrantyCount');
+ if(a)a.textContent=activeWarrantyStores.length;
+ const total=document.getElementById('totalStoresCount');
+ if(total)total.textContent=stores.length;
+
+ function renderWarrantyTable(){
+  activeByCode=new Map(activeWarrantyStores.map(s=>[s.code,s]));
+  const q=(document.getElementById('warrantySearch')?.value||'').toLocaleLowerCase('tr');
+  const filter=document.getElementById('warrantyStatusFilter')?.value||'all';
+  const body=document.getElementById('warrantyAllRows');
+  if(!body)return;
+  const filtered=stores.filter(st=>{
+   const active=activeByCode.has(st.code);
+   return (st.code+' '+st.name).toLocaleLowerCase('tr').includes(q) &&
+    (filter==='all'||(filter==='active'&&active)||(filter==='expired'&&!active));
+  });
+  body.innerHTML=filtered.map((st,i)=>{
+   const active=activeByCode.get(st.code);
+   return `<tr><td>${i+1}</td><td><b>${st.code}</b></td><td>${st.name}</td><td><span class="tag ${active?'':'gray'}">${active?'Garantisi devam ediyor':'Tabloda 2 yıl dolmuş'}</span></td><td>${active?active.expiry:'—'}</td><td>${active?active.remainingDays:'—'}</td></tr>`;
+  }).join('')||'<tr><td colspan="6" style="text-align:center">Kayıt bulunamadı.</td></tr>';
+ }
+ document.getElementById('warrantySearch')?.addEventListener('input',renderWarrantyTable);
+ document.getElementById('warrantyStatusFilter')?.addEventListener('change',renderWarrantyTable);
+ renderWarrantyTable();
+}
+
+renderInitialWarrantyStores();
+renderStores();
+
+// İşe başlama tarihi + girilen takvim günü ile taahhüt teslim tarihini otomatik hesapla.
+function updateCommitDate(){
+ const start=document.getElementById('firmStartDate')?.value;
+ const durationRaw=document.getElementById('commitDuration')?.value;
+ const out=document.getElementById('firmCommitDate');
+ if(!out)return;
+ if(!start || durationRaw===''){out.value='';return;}
+ const days=Number(durationRaw);
+ if(!Number.isInteger(days)||days<0){out.value='';return;}
+ const date=new Date(start+'T00:00:00');
+ date.setDate(date.getDate()+days);
+ const yyyy=date.getFullYear();
+ const mm=String(date.getMonth()+1).padStart(2,'0');
+ const dd=String(date.getDate()).padStart(2,'0');
+ out.value=`${yyyy}-${mm}-${dd}`;
+}
+document.getElementById('firmStartDate')?.addEventListener('change',updateCommitDate);
+document.getElementById('commitDuration')?.addEventListener('input',updateCommitDate);
+
+// Dijital teslim değerlendirmesi ve firma e-posta dönüş akışı (demo).
+const approvalState={mgm:null,sm:null,bs:null};
+let firmReplyRecorded=false, defectEmailPrepared=false;
+const approvalPeople={
+ mgm:{name:()=>document.getElementById('deliveryMgm')?.value,decision:'mgmDecision',status:'mgmApprovalStatus',meta:'mgmApprovalMeta'},
+ sm:{name:()=>document.getElementById('deliverySm')?.value,decision:'smDecision',status:'smApprovalStatus',meta:'smApprovalMeta'},
+ bs:{name:()=>document.getElementById('deliveryBs')?.value,decision:'bsDecision',status:'bsApprovalStatus',meta:'bsApprovalMeta'}
+};
+function updateApprovalSummary(){
+ const vals=['mgm','sm','bs'].map(k=>approvalState[k]?.decision).filter(Boolean);
+ const anyIssue=vals.includes('issue'), allOk=vals.length===3&&vals.every(v=>v==='ok');
+ const box=document.getElementById('approvalSummary');
+ if(anyIssue){box.className='notice';box.textContent='Eksik / tespit var. Firma bildirimi ve MGM kontrolü bekleniyor.';}
+ else if(allOk){box.className='notice success';box.textContent='MGM, SM ve BS onayları tamamlandı.';}
+ else {box.className='notice';box.textContent=`Onay: ${vals.length}/3`;}
+ const labels={ok:'Onaylı',issue:'Eksik / Tespit'};
+ ['mgm','sm','bs'].forEach(k=>{const st=document.getElementById(approvalPeople[k].status);if(approvalState[k]){st.textContent=labels[approvalState[k].decision];st.className='tag '+(approvalState[k].decision==='ok'?'green':'amber');}});
+}
+function confirmPerson(key){
+ const person=approvalPeople[key], name=person.name();
+ if(!name){alert('Önce yetkili adını seçin.');return;}
+ const decision=document.getElementById(person.decision).value;if(!decision){alert('Önce Eksik / Tespit veya Onaylı seçin.');return;}
+ const now=new Date().toLocaleString('tr-TR'); approvalState[key]={name,decision,at:now};
+ document.getElementById(person.status).textContent=({ok:'Onaylı',issue:'Eksik / Tespit'}[decision]);
+ document.getElementById(person.status).className='tag '+(decision==='issue'?'amber':decision==='reject'?'red':'green');
+ document.getElementById(person.meta).textContent=`${name} · ${now} · Kayıt demo ortamında tutuldu.`;
+ updateApprovalSummary();
+}
+document.getElementById('confirmMgmApproval')?.addEventListener('click',()=>confirmPerson('mgm'));
+document.getElementById('confirmSmApproval')?.addEventListener('click',()=>confirmPerson('sm'));
+document.getElementById('confirmBsApproval')?.addEventListener('click',()=>confirmPerson('bs'));
+// Firma e-posta listesi: kullanıcı firma adını seçer; adresler önceden tanımlıdır.
+const defaultFirmEmails={
+ "A.K.B İnşaat Ltd. Şti.":"akbinsaat@yahoo.com",
+ "Alevcan İnşaat Otomativ San. Tic. A.Ş.":"info@alevcaninsaat.com.tr",
+ "Ark Konsept Yapı Tas. Ve İnş. Nak. Gıda Tem. Hay. İth. İhr. San. Tic.":"arkmimar@gmail.com",
+ "Aron Metal San. Ve Tic. A.Ş":"sumeyye@aronmetal.com",
+ "Davran Proje Elk. İnş. İth.İhr.İç ve Dış Tic. Ltd.Şti.":"davran.elk.insaat@gmail.com",
+ "Demrol İnşaat Taahh. Tarım San. Ve Ticaret Ltd.Şti.":"bilgi@demrol.com.tr",
+ "Dil-Sa Tekstil İnş. Nak. Tar. Ürün Hayvan San. Tic. Ltd. Şti.":"dilsatekstil@dilsa.com.tr",
+ "Doğanoğlu Mimarlık Mühendislik İnş. Nak. Tur. San.Ve Tic.Ltd.Şti.":"info@doganoglumimarlik.com, muhasebe@doganoglumimarlik.com",
+ "Doruk T Yapı İnşaat Taahhüt Turizm Ticaret ltd. şti.":"07dorukyapi@gmail.com",
+ "Eba İnşaat Yapı Tasarım Dekorasyon":"ebayapiinsaat@gmail.com",
+ "Ege Duru Kimya San Ve Tic. Ltd. Şti":"info@egedurukimya.com",
+ "Egehan Mim. İnş.Taahh.Müh.Müş.Dan.San. Ve Tic. Ltd.Şti.":"egehanmimarlik@gmail.com",
+ "Enes Grup Mimarlık Dış Ticaret A.Ş.":"enesgok@enesmimarlik.com",
+ "ERA Teknik Yapı İnşaat Ltd.Şti.":"erateknikyapi@gmail.com",
+ "Ersay Mimarlık ve Taahhüt Hizm. Ltd. Şti.":"ersaymimarlik@gmail.com",
+ "Fanez İnşaat Ltd.Şti.":"faninsaat@gmail.com",
+ "FSMK Kuzey İç Mimarlık Ticaret Ltd.Şti.":"fatihkolot@hotmail.com, info@fsmkkuzey.com",
+ "Gazi Alüminyum İnşaat Metal Plastik İth. İhr.San.ve Tic.Ltd. Şti.":"gazipen@hotmail.com",
+ "Güncel Mekanik Ve Yapı Tasarım Tic Ve San.Ltd.Şti.":"gunceltesisat58@gmail.com",
+ "Gtech Yapı Elektrik Sanayi Ve Ticaret Ltd. Şti.":"gtechyapi@gmail.com",
+ "Hancılar Dekorasyon İnş. San. Ve Tic. Ltd. Şti.":"davut_ercan@hotmail.com",
+ "HMY Mimarlık Mühendislik İnşaat Sanayi ve Ticaret Limited Şirketi":"hami.yukselen@hmymimarlik.com.tr, info@hmymimarlik.com.tr, hakan.selamoglu@hmymimarlik.com.tr",
+ "İmy Tarım Ürünleri İnşaat Gıda Turizm Sanayi Ticaret Limitet Şirketi":"imyinsaat@gmail.com",
+ "Kuryap Mühendislik İnşaat Gıda Bilişim Turizm Yayıncılık Tekstil San. Ve Tic. Ltd. Şti.":"kuryapltd@gmail.com, kuryapltdgaziantep@gmail.com.tr",
+ "LTO Tiryakioğlu İnşaat Tasarım Mimarlık Gıda Sanayi ve Tic.Ltd.Şti.":"tiryakiogluins@gmail.com",
+ "Malatya Çeker İnşaat Enerji Madencilik Petrol Otomotiv Hayvancılık Nakl.San.Ve Tic.Ltd.Şti.":"cekerinsaat44@gmail.com, info@cekerinsaat.com",
+ "MC Yapı Dekorasyon İnş. Turz. Ve Nak. Tic. Ltd. Şti.":"info@mcyapi.net",
+ "Onaran Elektrik Mühendislik İnş. Taahhüt San.Ve Tic.Ltd.Şti.":"msavlay@onarangroup.com",
+ "Orjin İnşaat Gıda Reklam Müh. Tic.Ltd. Şti.":"orjinins@gmail.com",
+ "Özer Proje Mimarlık Ve Dış Ticaret A.Ş.":"info@ozerproje.com.tr",
+ "Vera Dekorasyon Ve Yapı İşleri Sanayi Ve Ticaret Ltd.Şti.":"info@veradekorasyon.com",
+ "Yapıtech Bilg İnş. Tur. San. Ve Tic. Ltd. Şti.":"yapitech_insaat@hotmail.com",
+ "YST İnşaat San. Tic.Ltd.Şti.":"ystinsaat@gmail.com"
+};
+const emailFirmSelect=document.getElementById('emailFirmSelect');
+const deliveryFirmSelect=document.getElementById('deliveryFirm');
+const emailPreview=document.getElementById('selectedFirmEmailPreview');
+if(emailFirmSelect){emailFirmSelect.innerHTML='<option value="">Firma seçiniz</option>'+firms.map(f=>`<option value="${f.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${f}</option>`).join('');}
+function updateEmailFirmSelection(){
+ const selected=emailFirmSelect?.value||'';
+ const addresses=defaultFirmEmails[selected]||'';
+ if(emailPreview){
+  emailPreview.textContent=selected ? (addresses||'Bu firma için kayıtlı e-posta adresi bulunamadı.') : 'Firma seçildiğinde kayıtlı e-posta adresi burada görünecek.';
+  emailPreview.style.color=addresses?'#374151':'#b42318';
+ }
+ if(deliveryFirmSelect && selected) deliveryFirmSelect.value=selected;
+}
+emailFirmSelect?.addEventListener('change',updateEmailFirmSelection);
+deliveryFirmSelect?.addEventListener('change',()=>{
+ if(emailFirmSelect){emailFirmSelect.value=deliveryFirmSelect.value;updateEmailFirmSelection();}
+});
+document.getElementById('sendDefectEmailBtn')?.addEventListener('click',()=>{
+ const selectedFirm=emailFirmSelect?.value||'', email=defaultFirmEmails[selectedFirm]||'';
+ if(!selectedFirm){alert('Önce firmayı seç.');return;}
+ if(!['mgm','sm','bs'].some(k=>approvalState[k]?.decision==='issue')){alert('Önce MGM, SM veya BS alanlarından Eksik / Tespit kaydı oluşturulmalı.');return;}
+ const recipients=(email||'').split(/[;,\s]+/).filter(Boolean);
+ if(!recipients.length||recipients.some(a=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a))){alert('Seçili firmanın kayıtlı e-posta adresi bulunamadı veya geçersiz.');return;}
+ const issues=[];
+ document.querySelectorAll('#checks .check').forEach((row,index)=>{
+  const selected=row.querySelector(`input[name="item${index}"]:checked`);
+  if(selected && selected.value==='Hayır'){
+   const title=row.querySelector('.item-title')?.innerText?.trim()||`${index+1}. kontrol maddesi`;
+   const note=row.querySelector(`#itemNote${index}`)?.value?.trim();
+   issues.push(`${index+1}. KALEM – EKSİK: ${title}${note?`\n   Açıklama: ${note}`:''}`);
+  }
+ });
+ const store=document.getElementById('quickStoreName')?.value||'Mağaza';
+ const code=document.getElementById('quickStoreCode')?.value||'';
+ const detail=document.getElementById('generalAssessment')?.value||'Kontrol tutanağındaki eksik ve tespitler.';
+ const dueValue=document.getElementById('commonDue')?.value||'';
+ const dueDate=dueValue?new Date(dueValue+'T00:00:00').toLocaleDateString('tr-TR'):'Belirtilmemiş';
+ const subject=encodeURIComponent(`Mağaza eksik / tespit bildirimi – ${store} ${code}`);
+ const body=encodeURIComponent(`Sayın Yetkili,\n\n${store} ${code} mağazasında yapılan ortak kontrolde aşağıdaki eksikler tespit edilmiştir. Belirtilen işlerin tamamlanmasını rica ederiz.\n\nEKSİK KALEMLER (31 MADDELİK TESLİM TUTANAĞI)\n${issues.length?issues.join('\n\n'):'Eksik işaretlenmiş kalem bulunmuyor.'}\n\nEKSİKLERİN TAMAMLANMASI İÇİN SON TARİH: ${dueDate}\n\nGenel değerlendirme / tutanak açıklaması: ${detail}\n\nEksikler tamamlandığında bu e-posta zincirine yanıt vererek tamamlanma bildiriminizi iletiniz. MGM, SM ve BS onay sürecini uygulama üzerinden sürdürecektir.\n\nBİM MGM`);
+ defectEmailPrepared=true;
+ window.location.href=`mailto:${recipients.map(encodeURIComponent).join(',')}?subject=${subject}&body=${body}`;
+});
+document.getElementById('recordFirmReplyBtn')?.addEventListener('click',()=>{
+ const reply=document.getElementById('firmCompletionReply')?.value.trim();
+ if(!defectEmailPrepared){alert('Önce firmaya eksik bildirimini hazırlayın.');return;}
+ if(!reply){alert('Firmanın e-posta yanıtı veya tamamlanma bildirimi özetini girin.');return;}
+ firmReplyRecorded=true;
+ 
+ alert('Firma tamamlanma bildirimi kaydedildi. MGM, SM ve BS kendi onaylarını yeniden vermeli.');
+ ['mgm','sm','bs'].forEach(k=>{approvalState[k]=null;const p=approvalPeople[k];document.getElementById(p.status).textContent='Yeniden onay bekliyor';document.getElementById(p.status).className='tag amber';document.getElementById(p.meta).textContent='Firma yanıtı sonrası yeniden onay bekleniyor.';document.getElementById(p.decision).value='';});
+ updateApprovalSummary();
+});
+function resetApprovals(){
+ for(const key of Object.keys(approvalState)){approvalState[key]=null;const p=approvalPeople[key];document.getElementById(p.status).textContent='Değerlendirme bekliyor';document.getElementById(p.status).className='tag gray';document.getElementById(p.meta).textContent='Henüz değerlendirme yapılmadı.';if(p.decision)document.getElementById(p.decision).value='';}
+ firmReplyRecorded=false;defectEmailPrepared=false;
+ document.getElementById('firmCompletionReply').value='';
+ updateApprovalSummary();
+}
+
+document.getElementById('saveFinalDeliveryBtn')?.addEventListener('click',()=>{
+ if(!pendingDeliveryStore){alert('Önce teslim edilecek yeni mağazanın kodunu ve adını gir.');return;}
+ if(!['mgm','sm','bs'].every(k=>approvalState[k])){alert('MGM, SM ve BS değerlendirmelerinin tamamı gerekli.');return;}
+ const decisions=['mgm','sm','bs'].map(k=>approvalState[k].decision);
+ 
+ if(decisions.includes('issue')){alert('Eksik / tespit kaydı var. Firma yanıtı ve MGM yeniden kontrolü tamamlanmalıdır.');return;}
+ if(!decisions.every(d=>d==='ok')){alert('Üç yetkilinin de ONAYLI kararı gerekli.');return;}
+ if(defectEmailPrepared&&!firmReplyRecorded){alert('Firma tamamlanma bildirimi kaydedilmeden kesin teslim yapılamaz.');return;}
+ const finalDate=document.getElementById('finalDeliveryDate')?.value;
+ if(!finalDate){alert('Kesin teslim tarihini girmeden mağazayı onaylayamazsın.');return;}
+ const st={...pendingDeliveryStore}; stores.push(st); newStores.push(st);
+ const start=new Date(finalDate+'T00:00:00'), expiry=new Date(start);expiry.setFullYear(expiry.getFullYear()+2);
+ const fmt=d=>`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+ activeWarrantyStores.push({code:st.code,name:st.name,expiry:fmt(expiry),remainingDays:Math.ceil((expiry-new Date(new Date().toDateString()))/86400000)});
+ renderStores();refreshAllStoreLists();
+ const total=document.getElementById('totalStoresCount');if(total)total.textContent=stores.length;
+ const activeCount=document.getElementById('activeWarrantyCount');if(activeCount)activeCount.textContent=activeWarrantyStores.length;
+ const wt=document.getElementById('warrantyTotalCount');if(wt)wt.textContent='Toplam mağaza: '+stores.length;
+ const wa=document.getElementById('warrantyActiveCount');if(wa)wa.textContent='Tabloda garantisi devam eden: '+activeWarrantyStores.length;
+ const we=document.getElementById('warrantyExpiredCount');if(we)we.textContent='Tabloda 2 yılı dolmuş: '+(stores.length-activeWarrantyStores.length);
+ document.getElementById('warrantySearch')?.dispatchEvent(new Event('input'));
+ document.getElementById('deliveryStoreSummary').textContent=st.code+' – '+st.name+' MGM, SM ve BS onaylarıyla kesin teslim edildi; iki yıllık garanti takibi başladı.';
+ pendingDeliveryStore=null;document.getElementById('quickStoreCode').value='';document.getElementById('quickStoreName').value='';document.getElementById('quickStoreMessage').textContent='';
+ alert('MGM, SM ve BS onayları tamamlandı. Mağaza listelere eklendi ve 2 yıllık garanti takibi başlatıldı.');resetApprovals();
+});
+
+
+// Demo arşivi yalnızca açık oturumda seçilen PDF adlarını gösterir; sunucuya yükleme yapmaz.
+const surveyArchive=[];
+const surveyInputs=[['surveyArchitectural','Mimari Röleve'],['surveyElectrical','Elektrik'],['surveyShelving','Raf'],['surveyLayout','Yerleşim']];
+surveyInputs.forEach(([id,type])=>{
+ const input=document.getElementById(id);
+ input?.addEventListener('change',()=>{
+  const file=input.files?.[0]; if(!file)return;
+  if(!file.name.toLowerCase().endsWith('.pdf')){alert('Yalnızca PDF dosyası seçilebilir.');input.value='';return;}
+  const store=document.getElementById('surveyStore');
+  const storeName=store?.selectedOptions?.[0]?.textContent||'Mağaza seçilmedi';
+  surveyArchive.unshift({store:storeName,type,name:file.name,date:new Date().toLocaleDateString('tr-TR')});
+  const body=document.getElementById('surveyArchiveRows');
+  if(body)body.innerHTML=surveyArchive.map((x,i)=>`<tr><td>${x.store}</td><td>${x.type}</td><td>${x.name}</td><td>${x.date}</td><td>${surveyArchive.filter(y=>y.store===x.store&&y.type===x.type).length} (demo)</td></tr>`).join('');
+ });
+});
+
+document.getElementById('exportDeliveryPdfBtn')?.addEventListener('click',()=>{
+ const delivery=document.getElementById('delivery');
+ if(!delivery){alert('Teslim sayfası bulunamadı.');return;}
+ // A3 yatay tek sayfa için içerik yüksekliğine göre yazdırma ölçeğini hesapla.
+ const previousZoom=delivery.style.getPropertyValue('--pdf-zoom');
+ const previousWidth=delivery.style.getPropertyValue('--pdf-layout-width');
+ const naturalHeight=delivery.scrollHeight||delivery.getBoundingClientRect().height;
+ const availableHeight=1120; // A3 yatay kullanılabilir yükseklik
+ const scale=Math.max(0.68,Math.min(0.98,availableHeight/naturalHeight));
+ delivery.style.setProperty('--pdf-zoom',String(scale));
+ delivery.style.setProperty('--pdf-layout-width',(100/scale)+'%');
+ const restore=()=>{
+   if(previousZoom)delivery.style.setProperty('--pdf-zoom',previousZoom);else delivery.style.removeProperty('--pdf-zoom');
+   if(previousWidth)delivery.style.setProperty('--pdf-layout-width',previousWidth);else delivery.style.removeProperty('--pdf-layout-width');
+   window.removeEventListener('afterprint',restore);
+ };
+ window.addEventListener('afterprint',restore,{once:true});
+ window.print();
+});
+</script>
+</body></html>
