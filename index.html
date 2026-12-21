@@ -44,8 +44,8 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
 #checks.checklist{display:flex;flex-direction:column;gap:7px}
 #checks .check{display:grid;grid-template-columns:26px minmax(250px,1.55fr) 112px minmax(200px,1fr);gap:8px;align-items:center;padding:7px 9px}
 #checks .check .item-title{font-size:12px;font-weight:650;line-height:1.25}
-#checks .check .item-choice{display:flex;gap:12px;align-items:center}
-#checks .check .item-choice label{margin:0;white-space:nowrap}
+#checks .check .item-choice{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
+#checks .check .item-choice label{margin:0;white-space:normal;display:inline-flex;align-items:center;gap:4px;line-height:1.25}
 #checks .check .item-choice input{width:auto}
 #checks .check textarea{width:100%;margin:0!important;min-height:34px;resize:vertical;padding:7px 9px;font-size:12px}
 @media(max-width:850px){#checks .check{grid-template-columns:26px minmax(0,1fr) 115px;gap:8px}#checks .check textarea{grid-column:2 / 4}}
@@ -53,12 +53,14 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
 @media(max-width:520px){header{padding:12px 15px}.brand small{font-size:10px}.cards{gap:9px}.card{padding:13px}.metric{font-size:23px}.formgrid,.checklist{grid-template-columns:1fr}h1{font-size:22px}}
  .notice.success{border-color:#329b62;background:#effaf3;color:#17643a}
 
+.approval-readonly{background:#f7f8fa!important;border-style:dashed!important}.approval-readonly input:disabled,.approval-readonly select:disabled{opacity:1;color:#374151;background:#eef0f3}.approval-readonly .approval-button:disabled{display:none}
 .approval-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .approval-card{border:1px solid var(--line);border-radius:11px;padding:14px;background:#fff;min-width:0}
 .approval-card select{min-height:42px}.approval-card .approval-button{min-height:42px;width:100%;margin-top:8px}.approval-statement{background:#f7f8fa;border-left:3px solid var(--red);padding:10px;border-radius:6px;font-size:12px;margin:12px 0;color:#424a55}
 .choice-line{display:flex;align-items:center;gap:8px;font-size:12px;margin:12px 0}.choice-line input{width:auto}
 .approval-button{width:100%;margin:8px 0}
-@media(max-width:700px){.approval-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.approval-readonly{background:#f7f8fa!important;border-style:dashed!important}.approval-readonly input:disabled,.approval-readonly select:disabled{opacity:1;color:#374151;background:#eef0f3}.approval-readonly .approval-button:disabled{display:none}
+.approval-grid{grid-template-columns:1fr}}
 
 @media print{
  @page{size:A3 landscape;margin:4mm}
@@ -84,7 +86,8 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
  #delivery .check input[type=radio]{transform:scale(.65)!important;margin:0!important}
  #delivery .panel{padding:3px!important;margin:2px 0!important}
  #delivery .btn,#delivery button,#delivery input[type=file],#delivery .filebox,#delivery .extension-box summary{display:none!important}
- #delivery .approval-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px!important}
+ #delivery .approval-readonly{background:#f7f8fa!important;border-style:dashed!important}.approval-readonly input:disabled,.approval-readonly select:disabled{opacity:1;color:#374151;background:#eef0f3}.approval-readonly .approval-button:disabled{display:none}
+.approval-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px!important}
  #delivery .approval-card{padding:3px!important;margin:1px 0!important}
  #delivery .approval-statement,#delivery small.muted{font-size:5pt!important;margin:1px 0!important;padding:1px!important}
  #delivery .row{gap:2px!important}
@@ -108,7 +111,8 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
  #delivery h2{font-size:10pt!important;margin:1mm 0!important}
  #delivery .sub,#delivery .notice{font-size:6.5pt!important;margin:1mm 0!important;padding:1.5mm!important}
  #delivery .panel{padding:4px!important;margin:2px 0!important}
- #delivery .approval-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important}
+ #delivery .approval-readonly{background:#f7f8fa!important;border-style:dashed!important}.approval-readonly input:disabled,.approval-readonly select:disabled{opacity:1;color:#374151;background:#eef0f3}.approval-readonly .approval-button:disabled{display:none}
+.approval-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important}
  #delivery .approval-card{padding:4px!important;margin:1px 0!important}
  #delivery label{font-size:6.5pt!important;margin:1px 0!important}
  #delivery input:not([type=checkbox]),#delivery select,#delivery textarea{font-size:6.5pt!important;min-height:14px!important;height:14px!important;padding:1px 2px!important;line-height:1.05!important}
@@ -192,17 +196,68 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
   main { padding-left: 9px; padding-right: 9px; }
 }
 
+
+.role-switch{display:flex;align-items:center;gap:8px;color:#fff;font-size:12px}.role-switch select{width:auto!important;min-width:190px!important;height:36px!important;padding:6px 9px!important}.staff-only{display:none}.work-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.work-form .full{grid-column:1/-1}.role-banner{padding:12px 14px;border:1px solid #d9e3f2;background:#f2f7ff;border-radius:10px;margin:10px 0 16px;color:#29486b}.inbox-row{border-bottom:1px solid var(--line);padding:12px 0}.inbox-row:last-child{border:0}@media(max-width:700px){.role-switch{width:100%;justify-content:flex-end}.role-switch select{max-width:190px}.work-form{grid-template-columns:1fr}.work-form .full{grid-column:auto}}
+
+/* Telefon ekranında SM/BS tespit listesi tek sütun ve tam genişlikte kalır. */
+@media(max-width:600px){
+ #deliveryStaffFindingsInbox{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:0!important;overflow:hidden}
+ #deliveryStaffFindingsInbox section,
+ #deliveryStaffFindingsInbox section>div{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+ #deliveryStaffFindingsInbox h4{font-size:12px!important}
+ #deliveryStaffFindingsInbox small{font-size:10px!important}
+}
+/* Teslim kontrolü: üç yanıt seçeneği geniş ekranda daima görünür. */
+#checks .check{grid-template-columns:24px minmax(220px,1.2fr) minmax(250px,1.25fr) minmax(180px,1fr)!important;align-items:start!important}
+#checks .check .item-choice{min-width:0;display:flex!important;flex-wrap:wrap!important;gap:8px 12px!important}
+#checks .check .item-choice label{white-space:normal!important;font-size:12px!important}
+#checks .check .item-choice input{flex:0 0 auto}
+#checks .check textarea{grid-column:auto!important;min-width:0}
+#checks .item-deadline{grid-column:2/-1;min-width:0;background:#f8fafc;border:1px solid #e5e8ed;border-radius:7px;padding:7px 9px}
+#checks .item-deadline label{margin:0 0 4px;font-size:11px}
+#checks .item-deadline small{display:block;margin-top:3px}
+@media(max-width:1100px){#checks .check{grid-template-columns:22px minmax(0,1fr)!important}#checks .check .item-choice,#checks .check textarea,#checks .item-deadline{grid-column:2!important}}
+.staff-workflow-tabs{margin:8px 0 4px}
+@media(max-width:600px){.staff-workflow-tabs{display:grid;grid-template-columns:1fr 1fr}.staff-workflow-tabs button{width:100%;font-size:12px}}
+
+
+/* SM / BS ekraninda firma secimi, teslim suresi uzatimi ve firma yetkilisi alanlarini gizle. MGM ekraninda gorunur kalir. */
+body.staff-mode .staff-hide-field{display:none!important;}
+body:not(.staff-mode) .staff-entry-only{display:none!important;}
+
+#warrantyControlReminderList .tablewrap{overflow-x:auto}
+#warrantyControlReminderList table{min-width:500px;width:100%}
+#warrantyControlReminderList th,#warrantyControlReminderList td{padding:6px 8px;font-size:11px;line-height:1.3;white-space:normal}
+#warrantyControlReminderList th{font-size:10px}
+#warrantyControlReminderList .btn{padding:5px 8px;font-size:11px;min-height:30px;white-space:nowrap}
+@media(max-width:600px){#warrantyControlReminderList table{min-width:470px}#warrantyControlReminderList th,#warrantyControlReminderList td{padding:5px 6px;font-size:10.5px}#warrantyControlReminderList th{font-size:9.5px}}
+
+/* Genel değerlendirme / tutanak açıklaması: geniş, kompakt ve metne göre uzayan alan */
+#delivery .assessment-field{display:block;width:100%;max-width:100%;min-width:0;margin-top:12px}
+#delivery .assessment-field label{font-size:11px;margin:0 0 5px}
+#delivery #generalAssessment{
+ display:block;width:100%;max-width:100%;min-width:0;
+ min-height:105px;height:auto;overflow-y:hidden;resize:vertical;
+ padding:9px 10px;font-size:13px;line-height:1.4;
+ white-space:pre-wrap;overflow-wrap:anywhere
+}
+@media(max-width:600px){
+ #delivery .assessment-field{width:100%;margin-top:10px}
+ #delivery #generalAssessment{font-size:13px!important;min-height:100px;padding:8px 9px;line-height:1.4}
+}
+
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">B</div><div><b>BİM MGM</b><small>Mağaza Yönetim Sistemi · Aksaray Bölge</small></div></div><span class="pill">ETKİLEŞİMLİ DEMO</span></header>
+<header><div class="brand"><div class="logo">B</div><div><b>BİM MGM</b><small>Mağaza Yönetim Sistemi · Aksaray Bölge</small></div></div><div class="role-switch"><span>Demo kullanıcı rolü</span><select id="demoRole"><option value="mgm">MGM</option><option value="assistant">MGM Asistanı</option><option value="sm">SM</option><option value="bs">BS</option></select></div><span class="pill">ETKİLEŞİMLİ DEMO</span></header>
 <div class="layout">
 <aside><div class="caption">ANA MENÜ</div><nav id="nav">
 <button class="active" data-page="overview">▦　Genel Bakış</button>
 <button data-page="stores">▤　Mağazalar</button>
-<button data-page="delivery">☑　Mağaza Teslim</button>
+<button data-page="delivery" class="delivery-nav">☑　Mağaza Teslim</button>
+<button data-page="warranty" class="management-only">◷　Garanti Takip</button>
+<button data-page="staffPortal" class="staff-only">◷　Garanti Takip</button>
 <button data-page="surveys">▧　Mağaza Röleveleri</button>
-<button data-page="warranty">◷　Garanti Takip</button>
 </nav></aside>
 <main>
 <section id="overview" class="page">
@@ -226,16 +281,16 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
 <div class="tablewrap"><table><thead><tr><th>Sıra</th><th>Mağaza kodu</th><th>Mağaza adı</th><th>Asansör</th></tr></thead><tbody id="storeRows"></tbody></table></div>
 </section>
 <section id="delivery" class="page hidden">
-<h1>Mağaza Teslim</h1><p class="sub">Firma yetkilisinin bilgisi tutanağa yazılır. Kontrol ve kabul kararlarını yalnızca MGM, SM ve BS kendi kullanıcı hesaplarıyla verir.</p>
+<h1>Mağaza Teslim</h1><p class="sub">Firma yetkilisinin bilgisi tutanağa yazılır. Firma yetkilisinin bilgisi tutanağa yazılır. Teslim tutanağındaki MGM, SM ve BS değerlendirmeleri ilgili yetkililer tarafından ayrı ayrı kaydedilir. MGM tüm onayları görüntüler; SM ve BS onay alanlarını değiştiremez.</p>
 <div class="panel">
 <div class="formgrid">
 <div>
 <label>Teslim edilecek yeni mağaza</label>
 <div class="row" style="flex-wrap:nowrap;gap:10px;justify-content:flex-start">
-<button class="btn primary" id="showQuickStoreForm" type="button" style="white-space:nowrap">+ Yeni Mağaza Ekle</button>
+<button class="btn primary management-only" id="showQuickStoreForm" type="button" style="white-space:nowrap">+ Yeni Mağaza Ekle</button>
 <div id="deliveryStoreSummary" class="notice" style="flex:1;margin:0">Henüz teslim için mağaza bilgisi girilmedi.</div>
 </div>
-<div id="quickStoreForm" class="notice hidden" style="margin-top:8px">
+<div id="quickStoreForm" class="notice hidden management-only" style="margin-top:8px">
 <b>Yeni mağaza kaydı</b>
 <label>Mağaza kodu</label><input id="quickStoreCode" placeholder="Örn. Z123">
 <label>Mağaza adı</label><input id="quickStoreName" placeholder="Örn. MERKEZ / AKSARAY">
@@ -244,14 +299,14 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
 <div id="quickStoreMessage" style="margin-top:7px"></div>
 </div>
 </div>
-<div><label>Yüklenici firma</label><select id="deliveryFirm"><option>Yüklenici firma seçiniz</option></select></div>
+<div class="staff-hide-field"><label>Yüklenici firma</label><select id="deliveryFirm"><option>Yüklenici firma seçiniz</option></select></div>
 
 <div class="date-duration-row">
 <div><label>Firma işe başlama tarihi</label><input id="firmStartDate" type="date"></div>
 <div><label>İş süresi (takvim günü)</label><input id="commitDuration" type="number" min="0" step="1" placeholder="Örn. 20"><small class="muted" style="display:block;margin-top:5px">Başlangıç tarihine eklenecek gün sayısı.</small></div>
 <div><label>Firmanın taahhüt ettiği teslim tarihi (otomatik)</label><input id="firmCommitDate" type="date" readonly><small class="muted" style="display:block;margin-top:5px">Örnek: 19.12.2026 + 20 gün = 08.01.2027</small></div>
 </div>
-<div class="extension-box" style="grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fafbfc">
+<div class="extension-box staff-hide-field" style="grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fafbfc">
 <details id="deliveryExtensionDetails">
 <summary style="cursor:pointer;font-weight:700;color:#4b5563;padding:3px 0">Teslim Süresi Uzatımı (Varsa) – Özel Durum</summary>
 <p class="muted" style="margin:8px 0 4px">Yalnızca taahhüt edilen teslim süresinde uzatma yapıldığında doldurulur.</p>
@@ -264,21 +319,35 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
 <div><label>Kesin teslim tarihi</label><input id="finalDeliveryDate" type="date"></div>
 <div><label>Mağaza açılış tarihi</label><input id="storeOpeningDate" type="date"></div>
 </div>
-<div class="notice">Mevcut 31 iş kalemi alt alta gösterilir. Her kalem için Evet / Hayır seçilir; eksik olan işin açıklaması aynı satırda yazılır. Tüm eksikler için tek ortak tamamlama tarihi kullanılır.</div>
-<h2 style="margin-top:20px">31 maddelik teslim tutanağı</h2><div id="checks" class="checklist"></div>
-<label>Eksiklerin tamamlanması için ortak son tarih</label><input id="commonDue" type="date">
-<label>Genel değerlendirme / tutanak açıklaması</label><textarea id="generalAssessment" rows="4" placeholder="Mağazanın teslimine ilişkin genel değerlendirme ve diğer hususlar…"></textarea>
+<div id="deliveryDateOrderWarning" class="notice" style="display:none;margin-top:8px;border:1px solid #d97706;color:#92400e;background:#fffbeb"></div>
+<div class="notice staff-hide-field">Mevcut 31 iş kalemi alt alta gösterilir. Her kalem için Evet / Hayır / Kurulum Yapılmadı seçilir. Yalnızca “Hayır” seçilen kalemlerin karşısına açıklama yazılır; bu kalemler eksik olarak firmaya bildirilir. Eksik işlerin firmaya bildirimi MGM tarafından bu tutanak üzerinden doğrudan e-posta ile yapılır. Her eksik kalem için sözleşmede belirtilen müdahale / tamamlama süresi e-postada bilgilendirme olarak gösterilir.</div>
+<h2 class="staff-hide-field" style="margin-top:20px">31 maddelik teslim tutanağı</h2><div id="checks" class="checklist staff-hide-field"></div>
+<div class="panel management-only staff-hide-field" id="deliveryDefectDeadlinePanel" style="margin-top:12px">
+ <label for="deliveryDefectDeadline">Tespit edilen eksiklerin tamamlanması için son tarih</label>
+ <input id="deliveryDefectDeadline" type="date">
+</div>
+<div class="panel management-only" style="margin-top:16px"><h3>SM / BS’den Gelen Teslim Tespitleri</h3><div id="deliveryStaffFindingsInbox" class="notice">Henüz bildirim yok.</div></div>
+
+<div class="assessment-field"><label for="generalAssessment">Genel değerlendirme / tutanak açıklaması</label><textarea id="generalAssessment" rows="4" placeholder="Mağazanın teslimine ilişkin genel değerlendirme ve diğer hususlar…"></textarea></div>
+
+<div class="panel management-only" id="deliveryFirmEmailPanel" style="margin-top:14px">
+ <h3>31 Maddelik Teslim Eksiklerini Firmaya Bildir</h3>
+ <p class="muted">31 maddelik tutanakta yalnızca “Hayır” seçilen ve açıklaması yazılan kalemler ile Genel Değerlendirme alanındaki tespitler tek bir genel eksiklik listesi olarak seçili yüklenici firmaya e-posta taslağı şeklinde iletilir. “Evet” ve “Kurulum Yapılmadı” seçimleri eksik bildirimi oluşturmaz.</p>
+ <button class="btn primary" id="sendDeliveryDefectsEmail" type="button">Teslim Eksiklerini Firmaya E-posta Gönder</button>
+ <div id="deliveryEmailFeedback" class="notice hidden"></div>
+</div>
+
 <div class="panel" style="margin-top:18px;border:2px solid var(--line)">
 <h2 style="margin-top:0">TESLİM DEĞERLENDİRMESİ VE DİJİTAL ONAYLAR</h2>
 
-<div class="approval-card" style="margin-bottom:12px">
+<div class="approval-card staff-hide-field" style="margin-bottom:12px">
  <div class="row between"><b>FİRMA YETKİLİSİ – BİLGİ</b><span class="tag gray">Sistem kullanıcısı değildir</span></div>
  <label>Firma yetkilisi (Şantiye şefi / mühendis)</label><input id="deliveryFirmRepresentative" type="text" placeholder="Tutanakta yer alacak firma yetkilisinin adı soyadı">
  <small class="muted">Firma yetkilisinin adı yalnızca tutanak ve bildirim kayıtlarında yer alır. Firmaya uygulama hesabı veya onay butonu verilmez.</small>
 </div>
 <div class="approval-grid">
  <div class="approval-card">
-  <div class="row between"><b>MGM – MAĞAZA GELİŞTİRME</b><span class="tag gray" id="mgmApprovalStatus">Değerlendirme bekliyor</span></div>
+  <div class="row between"><b>MGM – MAĞAZA GELİŞTİRME MÜDÜRÜ</b><span class="tag gray" id="mgmApprovalStatus">Değerlendirme bekliyor</span></div>
   <label>MGM yetkilisi</label><select id="deliveryMgm"><option value="">MGM seçiniz</option></select>
   <label>Kontrol sonucu</label><select id="mgmDecision"><option value="">Seçiniz</option><option value="issue">Eksik / Tespit</option><option value="ok">Onaylı</option></select>
   <button class="btn primary approval-button" type="button" id="confirmMgmApproval">Onayı Kaydet</button><small class="muted" id="mgmApprovalMeta">Henüz değerlendirme yapılmadı.</small>
@@ -287,33 +356,43 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
   <div class="row between"><b>SM – SATIŞ MÜDÜRÜ</b><span class="tag gray" id="smApprovalStatus">Değerlendirme bekliyor</span></div>
   <label>SM yetkilisi</label><select id="deliverySm"><option value="">SM seçiniz</option></select>
   <label>Kontrol sonucu</label><select id="smDecision"><option value="">Seçiniz</option><option value="issue">Eksik / Tespit</option><option value="ok">Onaylı</option></select>
-  <button class="btn primary approval-button" type="button" id="confirmSmApproval">Onayı Kaydet</button><small class="muted" id="smApprovalMeta">Henüz değerlendirme yapılmadı.</small>
+  <div class="staff-entry-only"><label>Eksik / tespit açıklaması (Eksik seçilirse zorunlu)</label><textarea id="smFindingNote" rows="3" placeholder="SM tarafından tespit edilen eksik iş kalemlerini ve açıklamasını yazın"></textarea></div><button class="btn primary approval-button" type="button" id="confirmSmApproval">Onayı Kaydet</button><small class="muted" id="smApprovalMeta">Henüz değerlendirme yapılmadı.</small>
  </div>
  <div class="approval-card">
   <div class="row between"><b>BS – BÖLGE SORUMLUSU</b><span class="tag gray" id="bsApprovalStatus">Değerlendirme bekliyor</span></div>
   <label>İlgili BS</label><select id="deliveryBs"><option value="">BS seçiniz</option></select>
   <label>Kontrol sonucu</label><select id="bsDecision"><option value="">Seçiniz</option><option value="issue">Eksik / Tespit</option><option value="ok">Onaylı</option></select>
-  <button class="btn primary approval-button" type="button" id="confirmBsApproval">Onayı Kaydet</button><small class="muted" id="bsApprovalMeta">Henüz değerlendirme yapılmadı.</small>
+  <div class="staff-entry-only"><label>Eksik / tespit açıklaması (Eksik seçilirse zorunlu)</label><textarea id="bsFindingNote" rows="3" placeholder="BS tarafından tespit edilen eksik iş kalemlerini ve açıklamasını yazın"></textarea></div><button class="btn primary approval-button" type="button" id="confirmBsApproval">Onayı Kaydet</button><small class="muted" id="bsApprovalMeta">Henüz değerlendirme yapılmadı.</small>
  </div>
- <div class="approval-card" style="background:#fff">
-  <b style="font-size:13px">MGM – FİRMA E-POSTA TAKİBİ</b>
-  <label>Eksik bildirimi gönderilecek firma</label>
-  <select id="emailFirmSelect"><option value="">Firma seçiniz</option></select>
-  <div id="selectedFirmEmailPreview" class="muted" style="font-size:12px;margin-top:7px;min-height:18px">Firma seçildiğinde kayıtlı e-posta adresi burada görünecek.</div>
-  <button class="btn primary" style="width:100%;margin-top:10px" type="button" id="sendDefectEmailBtn">Firmaya Eksik Bildirimi Gönder</button>
-  <label style="margin-top:12px">Firma tamamlanma yanıtı</label>
-  <textarea id="firmCompletionReply" rows="2" placeholder="Firmanın e-posta ile bildirdiği tamamlanma bilgisini yazın"></textarea>
-  <button class="btn" style="width:100%;margin-top:8px" type="button" id="recordFirmReplyBtn">Yanıtı Kaydet</button>
+</div>
+</div>
+<div class="management-only"><label>PDF belgeler</label><div class="filebox">PDF dosyalarını buraya ekleme alanı<br><small>Ek protokol · İmzalı sözleşme · Diğer belgeler</small></div>
+<div class="row between" style="margin-top:14px;gap:10px;align-items:center">
+<button class="btn primary" id="saveFinalDeliveryBtn" type="button">Teslimi Tamamla</button>
+<button class="btn" id="exportDeliveryPdfBtn" type="button">Tüm Evrakı PDF’e Dönüştür</button>
+</div>
+</div>
+</div></section>
+
+<section id="staffPortal" class="page hidden staff-only">
+<h1>SM / BS Garanti Takip</h1>
+<p class="sub">Garantisi devam eden mağazalarda tespit edilen arıza ve eksiklikleri MGM Asistanına bildirin.</p>
+<div class="panel">
+ <div id="staffWarrantyWorkspace" class="hidden">
+  <h2>Garanti Tespit Bildirimi</h2>
+  <div class="work-form">
+   <div class="full"><label>Bildirim yapan personel</label><select id="staffSenderName"><option value="">Önce SM / BS rolünü seçiniz</option></select></div>
+   <div class="full"><label>Garantisi devam eden mağaza</label><select id="staffStore"><option value="">Mağaza seçiniz</option></select></div>
+   <div class="full"><label>Ana iş kalemi</label><select id="staffWorkGroup"><option value="">Ana iş kalemi seçiniz</option></select></div>
+   <div class="full"><label>Alt iş kalemi</label><select id="staffWorkItem" disabled><option value="">Önce ana iş kalemini seçiniz</option></select></div>
+   <div class="full"><label>Tespit notu</label><textarea id="staffDescription" rows="4" placeholder="Tespit ettiğiniz arıza veya eksikliği açıklayın"></textarea></div>
+  </div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" id="submitStaffNotice" type="button">MGM Asistanına Gönder</button></div>
+  <div id="staffNoticeFeedback" class="notice hidden"></div>
  </div>
 </div>
 
-</div>
-<label>PDF belgeler</label><div class="filebox">PDF dosyalarını buraya ekleme alanı<br><small>Ek protokol · İmzalı sözleşme · Diğer belgeler</small></div>
-<div class="row between" style="margin-top:14px;gap:10px">
-<button class="btn" id="exportDeliveryPdfBtn" type="button">Tüm Evrakı PDF’e Dönüştür</button>
-<button class="btn primary" id="saveFinalDeliveryBtn" type="button">Teslimi Tamamla</button>
-</div>
-</div></section>
+</section>
 <section id="surveys" class="page hidden">
 <h1>Mağaza Röleveleri</h1><p class="sub">Mağazaya bağlı PDF arşivi ve revizyon geçmişi.</p>
 <div class="panel"><label>Mağaza seç</label><select id="surveyStore"></select>
@@ -329,7 +408,27 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
 <div class="notice">Fotoğraf ve video alanı yoktur. MGM Asistanı taranan PDF belgeleri yükler. Bu prototipte dosyalar sunucuya aktarılmaz; kalıcı arşiv için uygulamanın dosya depolamasına bağlanması gerekir.</div></div>
 </section>
 <section id="warranty" class="page hidden">
-<h1>Garanti Takip</h1><p class="sub">187 mağazanın tamamı ana listede yer alır. Geçmiş mağazaların tüm evrakları geriye dönük yüklenmez; yalnızca mevcut kaynak tablodaki garanti durumu başlangıç bilgisi olarak kullanılır.</p>
+<h1>Garanti Takip</h1>
+<p class="sub">187 mağazanın tamamı ana listede yer alır. Geçmiş mağazaların tüm evrakları geriye dönük yüklenmez; yalnızca mevcut kaynak tablodaki garanti durumu başlangıç bilgisi olarak kullanılır.</p>
+<div class="panel" id="warrantyEmailSettings" style="margin:10px 0 14px;padding:12px">
+<h2 style="margin:0 0 5px">Garanti Uyarı Sistemi – Bildirim E-posta Adresleri</h2>
+<p class="muted" style="margin:0 0 10px">MGM 1, MGM 2 ve MGM Asistanı e-posta adreslerini burada bir kez tanımlayın. Adresler mağaza bazında ayrı ayrı girilmez.</p>
+<div class="formgrid" style="gap:7px 10px">
+<div><label for="warrantyEmailMgm1">MGM 1</label><input type="email" id="warrantyEmailMgm1" placeholder="MGM 1 e-posta adresi"></div>
+<div><label for="warrantyEmailMgm2">MGM 2</label><input type="email" id="warrantyEmailMgm2" placeholder="MGM 2 e-posta adresi"></div>
+<div class="full"><label for="warrantyEmailAssistant">MGM Asistanı</label><input type="email" id="warrantyEmailAssistant" placeholder="MGM Asistanı e-posta adresi"></div>
+</div>
+<div class="row between" style="align-items:center;margin-top:9px;gap:8px">
+<span class="muted" id="warrantyEmailSaveStatus" style="font-size:12px">E-posta adreslerini girip kaydedin.</span>
+<button type="button" class="btn primary" id="saveWarrantyEmailsBtn">E-posta Adreslerini Kaydet</button>
+</div>
+<p class="muted" style="font-size:11px;margin:8px 0 0">Not: Bu demo adresleri bu tarayıcıda saklar. 23. ayda otomatik e-posta göndermek için merkezi sunucu ve zamanlanmış e-posta servisi bağlantısı gerekir.</p>
+</div>
+<div class="tabs" id="warrantyTabs">
+<button type="button" class="active" data-warranty-tab="list">Garanti Listesi</button>
+<button type="button" data-warranty-tab="reminders">Yaklaşan Kontroller</button>
+</div>
+<div id="warrantyListTab">
 <div class="row" style="margin:8px 0 16px">
 <span class="tag" id="warrantyTotalCount">Toplam mağaza: 187</span>
 <span class="tag" id="warrantyActiveCount">Tabloda garantisi devam eden: 42</span>
@@ -353,19 +452,31 @@ footer{padding:20px;color:#858e99;text-align:center;font-size:11px}
 <div class="formgrid">
 <div><label>Mağaza</label><select id="faultStore"></select></div>
 <div><label>İlgili firma</label><select id="faultFirm"><option>Firma seçiniz</option></select></div>
+<div><label>Ana iş grubu</label><select id="faultWorkGroup"><option value="">Ana iş grubu seçiniz</option></select></div>
+<div><label>İş türü</label><select id="faultWorkType"><option value="standard">Standart iş kalemi</option><option value="extra">Ek iş</option></select></div>
+<div class="full"><label>İş kalemi</label><select id="faultWorkItem"><option value="">Önce ana iş grubu seçiniz</option></select></div>
+<div class="full"><label>Listede olmayan iş kalemi / ek açıklama</label><input id="faultCustomWork" placeholder="Listede bulunmayan iş kalemini buraya yazın"></div>
 <div><label>Garanti değerlendirmesi</label><select><option>Değerlendirme bekliyor</option><option>Garanti kapsamında</option><option>Garanti kapsamı dışında</option></select></div>
 <div><label>İşlem durumu</label><select id="faultStatus"><option>Yeni</option><option>Firmaya bildirildi</option><option>Tamamlandı</option></select></div>
 <div><label>Firma müdahale tarihi</label><input id="faultInterventionDate" type="date"></div>
 </div>
-<label>Arıza / sorun açıklaması</label><textarea id="faultDescription" rows="3"></textarea>
+<label>Arıza / sorun açıklaması</label><textarea id="faultDescription" rows="3" placeholder="Arızanın yeri, tespit ve yapılması gereken işlem..."></textarea>
 <label>Tamamlanma notu</label><textarea id="faultCompletionNote" rows="2"></textarea>
 <h2 style="margin-top:18px">Garanti kontrol dönemleri</h2>
 <div class="row"><span class="tag gray">6. ay kontrolü</span><span class="tag gray">12. ay kontrolü</span><span class="tag gray">18. ay kontrolü</span><span class="tag gray">24. ay garanti bitişi</span></div>
 <p class="muted">Yeni mağazalarda kontrol tarihleri kesin teslim tarihinden hesaplanır. Kontrol sonuçları ve arıza kayıtları kalıcı uygulamada mağaza dosyasında saklanmalıdır.</p>
-<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" onclick="alert('Demo: Arıza kaydı gerçek veritabanına kaydedilmez.')">Arıza Kaydı Oluştur</button></div>
+<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" id="createFaultRecordBtn" type="button">Arıza Kaydı Oluştur</button></div>
+</div>
+</div>
+<div id="warrantyRemindersTab" class="hidden">
+<div class="panel" id="warrantyControlReminderPanel">
+<h2>Garanti Kontrol Hatırlatmaları</h2>
+<p class="muted">Kontrol tarihi yaklaşan, bugün gelen veya gecikmiş mağazalar burada listelenir. Tarihler kesin teslim tarihinden hesaplanır.</p>
+<div id="warrantyControlReminderList"><p class="muted">Kontrol zamanı gelen mağaza bulunmuyor.</p></div>
+</div>
 </div>
 </section>
-<footer>Bu çalışma tıklanabilir ekran prototipidir. Kalıcı veri tabanı, kullanıcı girişi ve dosya saklama henüz bağlı değildir.</footer>
+<footer>Bu çalışma etkileşimli demo prototipidir. Rol seçimi ve bildirim akışı tarayıcı içinde örneklenir; gerçek kullanıcı doğrulaması, merkezi veritabanı ve sunucu üzerinden e-posta gönderimi henüz bağlı değildir.</footer>
 </main></div>
 <script>
 // Ana menü geçişlerini diğer form kodlarından bağımsız ve mobil dokunmaya dayanıklı başlat.
@@ -467,7 +578,7 @@ document.getElementById('quickAddStoreBtn')?.addEventListener('click',()=>{
 
 
 const deliveryItems=["SAYAÇ VE PANOSU TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ELEKTRİK DAĞITIM PANOSU TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "TOPRAKLAMA SİSTEMİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "İÇ VE DIŞ AYDINLATMA SİSTEMİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ANAHTAR VE PRİZLER TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "UPS VE DATA HATLARI TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "TELEFON VE MODEM HATTI TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ELEKTRİK İŞLERİ TAKİP PROSEDÜRÜ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ALÇIPAN İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "TAŞYÜNÜ ASMA TAVAN TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ALÜMİNYUM İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "DEPO İÇ VE DIŞ KAPISI TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "DEMİR RAMPA TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "DEMİR DÖNER MERDİVEN TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "DEMİR SAC KAPLAMA İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "BUZDOLABI MENFEZİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "TESİSAT İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "VİTRİFİYE VE ARMATÜR MALZEMELERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "ZEMİN KAPLAMA İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "BOYA İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "YÜK LİFTİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "RAF, DUVAR KAPLAMA VE REKLAM İŞLERİ TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "KASA BANKOSU MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "REGÜLATÖR MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "ISITMA VE SOĞUTMA SİSTEMİ MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "GÜVENLİK SİSTEMİ MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "MAĞAZA BUZDOLABI MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "JENERATÖRÜN ALIM VE MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "MUTFAK MODÜLÜ MONTAJI SÖZLEŞMEYE GÖRE YAPILMIŞTIR.", "DIŞ CEPHE KOMPOZİT PANEL TEKNİK ŞARTNAMEYE UYGUN YAPILMIŞTIR.", "MAĞAZA TEMİZLİĞİ YAPILMIŞTIR."];
-document.getElementById('checks').innerHTML=deliveryItems.map((n,i)=>`<div class="check"><b>${i+1}.</b><div class="item-title">${n}</div><div class="item-choice"><label><input type="radio" name="item${i}" value="Evet"> Evet</label><label><input type="radio" name="item${i}" value="Hayır"> Hayır</label></div><textarea id="itemNote${i}" rows="1" placeholder="Açıklama / eksik iş"></textarea></div>`).join('');
+document.getElementById('checks').innerHTML=deliveryItems.map((n,i)=>`<div class="check"><b>${i+1}.</b><div class="item-title">${n}</div><div class="item-choice"><label><input type="radio" name="item${i}" value="Evet"> Evet</label><label><input type="radio" name="item${i}" value="Hayır"> Hayır</label><label><input type="radio" name="item${i}" value="Kurulum Yapılmadı"> Kurulum Yapılmadı</label></div><textarea id="itemNote${i}" rows="1" placeholder="Açıklama / eksik iş"></textarea></div>`).join('');
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(b.dataset.page).classList.remove('hidden');window.scrollTo(0,0)}));
 
 function renderInitialWarrantyStores(){
@@ -502,6 +613,110 @@ function renderInitialWarrantyStores(){
  renderWarrantyTable();
 }
 
+
+// Garanti kontrolleri: 6, 12 ve 18. ay genel kontrol; 23. ay nihai kontrol.
+// Geçmiş mağazalarda başlangıç tarihi, kaynak tablodaki 2 yıllık bitiş tarihinden türetilir.
+const WARRANTY_CONTROL_KEY = 'mgmWarrantyControlCompletions_v1';
+const WARRANTY_EMAILS_KEY = 'mgmWarrantyNotificationEmails_v1';
+function loadWarrantyEmails(){
+ try{return JSON.parse(localStorage.getItem(WARRANTY_EMAILS_KEY)||'{}')}catch(e){return {}}
+}
+function initWarrantyEmailSettings(){
+ const saved=loadWarrantyEmails();
+ const fields={mgm1:'warrantyEmailMgm1',mgm2:'warrantyEmailMgm2',assistant:'warrantyEmailAssistant'};
+ Object.entries(fields).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.value=saved[key]||'';});
+ const button=document.getElementById('saveWarrantyEmailsBtn');
+ if(button)button.addEventListener('click',()=>{
+  const values={};
+  for(const [key,id] of Object.entries(fields)){
+   const el=document.getElementById(id); const value=(el?.value||'').trim();
+   if(value && el && !el.checkValidity()){el.reportValidity();return;}
+   values[key]=value;
+  }
+  try{localStorage.setItem(WARRANTY_EMAILS_KEY,JSON.stringify(values));
+   const status=document.getElementById('warrantyEmailSaveStatus');
+   if(status)status.textContent='E-posta adresleri bu cihazda kaydedildi.';
+  }catch(e){alert('E-posta adresleri kaydedilemedi.');}
+ });
+}
+initWarrantyEmailSettings();
+function warrantyDateOnly(value){
+ if(!value)return null;
+ if(/^\d{4}-\d{2}-\d{2}$/.test(value)){
+  const [y,m,d]=value.split('-').map(Number); return new Date(y,m-1,d);
+ }
+ const match=String(value).match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+ if(match)return new Date(Number(match[3]),Number(match[2])-1,Number(match[1]));
+ return null;
+}
+function warrantyAddMonths(date,months){
+ const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+ const day=d.getDate();
+ d.setDate(1); d.setMonth(d.getMonth()+months);
+ const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ d.setDate(Math.min(day,last)); return d;
+}
+function warrantyDateText(date){
+ return date.toLocaleDateString('tr-TR');
+}
+function warrantyCompletionMap(){
+ try{return JSON.parse(localStorage.getItem(WARRANTY_CONTROL_KEY)||'{}')}catch(e){return {}}
+}
+function setWarrantyTab(tab){
+ const list=document.getElementById('warrantyListTab');
+ const reminders=document.getElementById('warrantyRemindersTab');
+ if(!list||!reminders)return;
+ list.classList.toggle('hidden',tab!=='list');
+ reminders.classList.toggle('hidden',tab!=='reminders');
+ document.querySelectorAll('#warrantyTabs [data-warranty-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.warrantyTab===tab));
+ if(tab==='reminders')renderWarrantyControlReminders();
+}
+document.querySelectorAll('#warrantyTabs [data-warranty-tab]').forEach(btn=>btn.addEventListener('click',()=>setWarrantyTab(btn.dataset.warrantyTab)));
+
+function renderWarrantyControlReminders(){
+ const target=document.getElementById('warrantyControlReminderList');
+ if(!target)return;
+ const completed=warrantyCompletionMap();
+ const today=new Date(); today.setHours(0,0,0,0);
+ const stages=[
+  {month:6,label:'6. ay – Genel kontrol'},
+  {month:12,label:'12. ay – Genel kontrol'},
+  {month:18,label:'18. ay – Genel kontrol'},
+  {month:23,label:'23. ay – Nihai kontrol'}
+ ];
+ const due=[];
+ activeWarrantyStores.forEach(store=>{
+  let start=store.startDate?warrantyDateOnly(store.startDate):null;
+  if(!start){
+   const expiry=warrantyDateOnly(store.expiry);
+   if(!expiry)return;
+   start=warrantyAddMonths(expiry,-24);
+  }
+  stages.forEach(stage=>{
+   const dueDate=warrantyAddMonths(start,stage.month);
+   const key=store.code+'_'+stage.month;
+   if(dueDate<=today&&!completed[key]){
+    due.push({store,stage,dueDate,key});
+   }
+  });
+ });
+ due.sort((a,b)=>a.dueDate-b.dueDate || a.store.code.localeCompare(b.store.code,'tr'));
+ if(!due.length){
+  target.innerHTML='<p class="muted">Bugün itibarıyla kontrol zamanı gelen veya gecikmiş mağaza bulunmuyor.</p>';
+  return;
+ }
+ target.innerHTML=`<div class="tablewrap"><table><thead><tr><th>Mağaza</th><th>Kontrol</th><th>Kontrol tarihi</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>${
+  due.map(item=>`<tr><td><b>${escapeHtml(item.store.code)}</b> – ${escapeHtml(item.store.name)}</td><td>${item.stage.label}</td><td>${warrantyDateText(item.dueDate)}</td><td><span class="tag ${item.dueDate<today?'amber':'red'}">${item.dueDate<today?'Gecikmiş':'Kontrol zamanı geldi'}</span></td><td><button class="btn primary" type="button" onclick="completeWarrantyControl('${item.key}')">Kontrol tamamlandı</button></td></tr>`).join('')
+ }</tbody></table></div>`;
+}
+window.completeWarrantyControl=function(key){
+ const completed=warrantyCompletionMap();
+ completed[key]={completedAt:new Date().toISOString(),completedBy:currentDemoRole};
+ try{localStorage.setItem(WARRANTY_CONTROL_KEY,JSON.stringify(completed));}
+ catch(e){alert('Kontrol durumu bu tarayıcıda kaydedilemedi.');return;}
+ renderWarrantyControlReminders();
+};
+
 renderInitialWarrantyStores();
 renderStores();
 
@@ -524,6 +739,39 @@ function updateCommitDate(){
 document.getElementById('firmStartDate')?.addEventListener('change',updateCommitDate);
 document.getElementById('commitDuration')?.addEventListener('input',updateCommitDate);
 
+// Tarih sıralaması kontrolü: hatalı seçimde anında uyar ve işlemi engelle.
+function validateDeliveryDateOrder(showAlert=true){
+ const start=document.getElementById('firmStartDate')?.value||'';
+ const promised=document.getElementById('firmCommitDate')?.value||'';
+ const extended=document.getElementById('extendedDeliveryDate')?.value||'';
+ const finalDate=document.getElementById('finalDeliveryDate')?.value||'';
+ const opening=document.getElementById('storeOpeningDate')?.value||'';
+ const defectDeadline=document.getElementById('deliveryDefectDeadline')?.value||'';
+ const ordered=[
+  ['Firma işe başlama tarihi',start],
+  ['Firmanın taahhüt ettiği teslim tarihi',promised],
+  ['Uzatılan yeni teslim tarihi',extended],
+  ['Kesin teslim tarihi',finalDate],
+  ['Mağaza açılış tarihi',opening],
+  ['Eksiklerin tamamlanması için son tarih',defectDeadline]
+ ].filter(([,value])=>!!value);
+ let message='';
+ for(let i=1;i<ordered.length;i++){
+  if(ordered[i][1]<ordered[i-1][1]){
+   message=`Tarih sıralaması hatalı: "${ordered[i][0]}", "${ordered[i-1][0]}" tarihinden önce olamaz. Sıralama: işe başlama → taahhüt edilen teslim → (varsa) uzatılmış teslim → kesin teslim → mağaza açılışı → eksiklerin tamamlanma son tarihi.`;
+   break;
+  }
+ }
+ const box=document.getElementById('deliveryDateOrderWarning');
+ if(box){box.textContent=message;box.style.display=message?'block':'none';}
+ if(message&&showAlert) alert(message);
+ return !message;
+}
+['firmStartDate','firmCommitDate','extendedDeliveryDate','finalDeliveryDate','storeOpeningDate','deliveryDefectDeadline'].forEach(id=>{
+ document.getElementById(id)?.addEventListener('change',()=>validateDeliveryDateOrder(true));
+});
+document.getElementById('commitDuration')?.addEventListener('input',()=>setTimeout(()=>validateDeliveryDateOrder(false),0));
+
 // Dijital teslim değerlendirmesi ve firma e-posta dönüş akışı (demo).
 const approvalState={mgm:null,sm:null,bs:null};
 let firmReplyRecorded=false, defectEmailPrepared=false;
@@ -542,19 +790,173 @@ function updateApprovalSummary(){
  const labels={ok:'Onaylı',issue:'Eksik / Tespit'};
  ['mgm','sm','bs'].forEach(k=>{const st=document.getElementById(approvalPeople[k].status);if(approvalState[k]){st.textContent=labels[approvalState[k].decision];st.className='tag '+(approvalState[k].decision==='ok'?'green':'amber');}});
 }
+function setApprovalPermissions(){
+ const role=currentDemoRole;
+ const rules={
+  mgm:{fields:['deliveryMgm','mgmDecision','confirmMgmApproval'],editable:role==='mgm'||role==='assistant'},
+  sm:{fields:['deliverySm','smDecision','smFindingNote','confirmSmApproval'],editable:role==='sm'},
+  bs:{fields:['deliveryBs','bsDecision','bsFindingNote','confirmBsApproval'],editable:role==='bs'}
+ };
+ Object.entries(rules).forEach(([key,r])=>{
+  r.fields.forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=!r.editable;});
+  const card=document.getElementById(r.fields[0])?.closest('.approval-card');
+  if(card){card.classList.toggle('approval-readonly',!r.editable);card.dataset.permission=r.editable?'edit':'readonly';
+   const show=role==='mgm'||role==='assistant'||(role===key);
+   card.style.display=show?'':'none';
+  }
+ });
+}
 function confirmPerson(key){
  const person=approvalPeople[key], name=person.name();
  if(!name){alert('Önce yetkili adını seçin.');return;}
  const decision=document.getElementById(person.decision).value;if(!decision){alert('Önce Eksik / Tespit veya Onaylı seçin.');return;}
- const now=new Date().toLocaleString('tr-TR'); approvalState[key]={name,decision,at:now};
+ const noteField=key==='sm'?'smFindingNote':key==='bs'?'bsFindingNote':null;
+ const finding=noteField?(document.getElementById(noteField)?.value.trim()||''):'';
+ if((key==='sm'||key==='bs')&&decision==='issue'&&!finding){alert('Eksik / Tespit seçildiğinde tespit edilen iş kalemlerini ve açıklamasını yazın.');return;}
+ const now=new Date().toLocaleString('tr-TR'); approvalState[key]={name,decision,at:now,finding};
+ if((key==='sm'||key==='bs')&&decision==='issue'&&finding){
+  const storeName=document.getElementById('quickStoreName')?.value.trim()
+    ||document.getElementById('deliveryStoreSummary')?.textContent.trim()
+    ||'Teslim mağazası';
+  const storeCode=document.getElementById('quickStoreCode')?.value.trim()||'';
+  const rows=loadDeliveryStaffFindings();
+  const recordId='APPROVAL_'+key+'_'+(storeCode||storeName);
+  const record={
+   id:recordId,role:key.toUpperCase(),storeCode,storeName,
+   group:'Teslim tutanağı',
+   item:key.toUpperCase()+' eksik / tespit açıklaması',
+   description:finding,date:now,status:'Yeni'
+  };
+  const existingIndex=rows.findIndex(x=>x.id===recordId);
+  if(existingIndex>=0)rows[existingIndex]=record;else rows.push(record);
+  saveDeliveryStaffFindings(rows);
+  renderDeliveryStaffFindings();
+ }
  document.getElementById(person.status).textContent=({ok:'Onaylı',issue:'Eksik / Tespit'}[decision]);
  document.getElementById(person.status).className='tag '+(decision==='issue'?'amber':decision==='reject'?'red':'green');
- document.getElementById(person.meta).textContent=`${name} · ${now} · Kayıt demo ortamında tutuldu.`;
+ document.getElementById(person.meta).textContent=`${name} · ${now}${finding?' · '+finding:''} · Kayıt demo ortamında tutuldu.`;
  updateApprovalSummary();
 }
 document.getElementById('confirmMgmApproval')?.addEventListener('click',()=>confirmPerson('mgm'));
 document.getElementById('confirmSmApproval')?.addEventListener('click',()=>confirmPerson('sm'));
 document.getElementById('confirmBsApproval')?.addEventListener('click',()=>confirmPerson('bs'));
+document.getElementById('printDeliveryApprovalBtn')?.addEventListener('click',()=>{
+ const delivery=document.getElementById('delivery');
+ if(!delivery)return;
+ document.body.classList.add('print-delivery-approval');
+ window.print();
+ setTimeout(()=>document.body.classList.remove('print-delivery-approval'),800);
+});
+
+function updateDeliveryFindingsSummary(){
+ const extra=document.getElementById('deliveryExtraWorkFindings')?.value.trim()||'';
+ const el=document.getElementById('deliveryFindingsSummary');
+ if(el)el.textContent=extra||'Ekstra yapılan işlerde eksik tespit edilmedi.';
+}
+function openDeliveryDefectEmail(){
+ const firm=document.getElementById('deliveryFirm')?.value||'';
+ const code=document.getElementById('quickStoreCode')?.value.trim()||'';
+ const store=document.getElementById('quickStoreName')?.value.trim()||document.getElementById('deliveryStoreSummary')?.textContent||'';
+ if(!firm||firm==='Yüklenici firma seçiniz'){alert('Önce mağaza teslim formunda yüklenici firmayı seçin.');return;}
+
+ const deadline=document.getElementById('deliveryDefectDeadline')?.value||'';
+ if(!deadline){alert('Lütfen eksiklerin tamamlanması için son tarihi seçin.');return;}
+ if(!validateDeliveryDateOrder(true))return;
+
+ // 31 maddelik MGM kontrolündeki "Hayır" + açıklama kayıtları kendi başlığında kalır.
+ const checklistIssues=[];
+ deliveryItems.forEach((title,i)=>{
+  const result=document.querySelector(`input[name="item${i}"]:checked`)?.value||'';
+  const note=document.getElementById(`itemNote${i}`)?.value.trim()||'';
+  if(result==='Hayır'&&note){
+   checklistIssues.push(`${checklistIssues.length+1}. ${title}\n   Açıklama: ${note}`);
+  }
+ });
+
+ // Genel değerlendirme metni ve SM/BS tespitleri ayrı bir genel eksikler başlığında gönderilir.
+ const generalField=document.getElementById('generalAssessment');
+ const marker='[Teslim tespitleri]';
+ const currentGeneral=generalField?.value.trim()||'';
+ const generalBase=(generalField?.dataset.baseAssessment!==undefined)
+  ? String(generalField.dataset.baseAssessment).trim()
+  : (currentGeneral.includes(marker)?currentGeneral.split(marker)[0].trim():currentGeneral);
+ const generatedFindings=currentGeneral.includes(marker)
+  ? currentGeneral.split(marker).slice(1).join(marker).trim()
+  : '';
+ const generalLines=[];
+ if(generalBase)generalLines.push(generalBase);
+ if(generatedFindings){
+  const cleanGenerated=generatedFindings.split('\n').map(x=>x.trim()).filter(Boolean)
+   .map(x=>x.replace(/^\d+\.\s*/, ''));
+  if(cleanGenerated.length)generalLines.push(cleanGenerated.map((x,i)=>`${i+1}. ${x}`).join('\n'));
+ }
+ const hasChecklist=checklistIssues.length>0;
+ const hasGeneral=generalLines.length>0;
+ if(!hasChecklist&&!hasGeneral){
+  alert('Firmaya bildirilecek eksik bulunamadı. 31 maddelik tutanakta “Hayır” seçilen maddelere açıklama yazın veya Genel Değerlendirme alanını doldurun.');
+  return;
+ }
+
+ const storeText=(store&&code&&store.trim()!==code)
+  ? `${store} mağazası (Mağaza kodu: ${code})`
+  : (store ? `${store} mağazası` : `${code} kodlu mağazamız`);
+ const deadlineText=new Date(deadline+'T00:00:00').toLocaleDateString('tr-TR');
+ const sections=[];
+ if(hasChecklist)sections.push(`TESPİT EDİLEN EKSİKLİKLER\n\n${checklistIssues.join('\n\n')}`);
+ if(hasGeneral)sections.push(`GENEL EKSİKLER\n\n${generalLines.join('\n\n')}`);
+ const email=`Sayın Yetkili,
+
+${storeText} mağazasında gerçekleştirilen teslim kontrolü sonucunda aşağıda belirtilen eksiklik ve uygunsuzluklar tespit edilmiştir.
+
+${sections.join('\n\n')}
+
+Eksiklerin Tamamlanması İçin Son Tarih: ${deadlineText}
+
+Belirtilen eksikliklerin en geç yukarıda belirtilen tarihe kadar giderilmesini ve tamamlandığında tarafımıza e-posta yoluyla bilgi verilmesini rica ederiz.
+
+SÖZLEŞMESEL YÜKÜMLÜLÜKLER VE CEZAİ ŞARTLAR
+
+İlgili iş kalemleri için imzalanmış sözleşme ve teknik şartnamelerde belirtilen müdahale ve tamamlama sürelerine uyulması gerekmektedir.
+
+Belirlenen sürelere uyulmaması veya eksikliklerin giderilmemesi hâlinde ilgili sözleşmelerde yer alan cezai şartlar ve diğer yaptırımlar uygulanabilecektir.
+
+İyi çalışmalar dileriz.
+
+Vahap Özer
+MGM – MAĞAZA GELİŞTİRME MÜDÜRÜ`;
+ const to=(defaultFirmEmails[firm]||'').split(/[;,\s]+/).filter(Boolean);
+ if(!to.length){alert('Seçilen firma için kayıtlı e-posta adresi bulunamadı.');return;}
+ const subject=encodeURIComponent(`${storeText} – Teslim Kontrolü Eksiklik Bildirimi`);
+ const body=encodeURIComponent(email);
+ // Alıcılar sabit liste değildir: yalnızca bu mağaza teslim kaydında seçilen MGM, SM ve BS eklenir.
+ const selectedPeople=[
+  {name:document.getElementById('deliveryMgm')?.value||'',role:'MGM'},
+  {name:document.getElementById('deliverySm')?.value||'',role:'SM'},
+  {name:document.getElementById('deliveryBs')?.value||'',role:'BS'}
+ ];
+ const personEmails={
+  'Hakan Aşıkoğlu':'Hakan.ASIKOGLU@bim.com.tr',
+  'Abdulvahap Özer':'Vahap.OZER@bim.com.tr',
+  'Samet Semiz':'Samet.SEMIZ@bim.com.tr',
+  'Metin İpek':'Metin.IPEK@bim.com.tr',
+  'Mustafa Ünal':'Mustafa.UNAL@bim.com.tr',
+  'Cüneyt Doğan':'cuneyt.dogan@bim.com.tr',
+  'Yusuf Bozdağ':'yusuf.bozdag@bim.com.tr',
+  'Şevki Özdemir':'sevki.ozdemir@bim.com.tr',
+  'Bekir Ünüvar':'bekir.unuvar@bim.com.tr',
+  'Emre Sevinç':'emre.sevinc@bim.com.tr'
+ };
+ const missingSelection=selectedPeople.filter(p=>!p.name);
+ if(missingSelection.length){alert(`E-posta hazırlanmadan önce seçili mağazanın ${missingSelection.map(p=>p.role).join(', ')} yetkilisini seçin.`);return;}
+ const missingEmails=selectedPeople.filter(p=>!personEmails[p.name]);
+ if(missingEmails.length){alert(`Seçilen kişi için e-posta adresi tanımlı değil: ${missingEmails.map(p=>p.name).join(', ')}. Lütfen adres bilgisi ekleyin.`);return;}
+ const cc=[...new Set(selectedPeople.map(p=>personEmails[p.name]))].join(',');
+ const fb=document.getElementById('deliveryEmailFeedback');
+ if(fb){fb.classList.remove('hidden');fb.textContent='Firma alıcı, mevcut SM ve BS adresleri CC olacak şekilde e-posta taslağı hazırlandı.';}
+ window.location.href=`mailto:${to.join(',')}?cc=${encodeURIComponent(cc)}&subject=${subject}&body=${body}`;
+}
+document.getElementById('sendDeliveryDefectsEmail')?.addEventListener('click',openDeliveryDefectEmail);
+
 // Firma e-posta listesi: kullanıcı firma adını seçer; adresler önceden tanımlıdır.
 const defaultFirmEmails={
  "A.K.B İnşaat Ltd. Şti.":"akbinsaat@yahoo.com",
@@ -591,6 +993,25 @@ const defaultFirmEmails={
  "Yapıtech Bilg İnş. Tur. San. Ve Tic. Ltd. Şti.":"yapitech_insaat@hotmail.com",
  "YST İnşaat San. Tic.Ltd.Şti.":"ystinsaat@gmail.com"
 };
+let preparedCompanyMail='';
+function getPrepFirm(){
+ return document.getElementById('faultFirm')?.value||'';
+}
+function buildCompanyEmail(){
+ const type=document.getElementById('prepEmailType').value, firm=getPrepFirm();
+ const code=document.getElementById('prepStoreCode').value.trim(), store=document.getElementById('prepStoreName').value.trim();
+ const work=document.getElementById('prepWorkDetails').value.trim(), intervention=document.getElementById('prepInterventionDue').value, completion=document.getElementById('prepCompletionDue').value;
+ const clause=document.getElementById('prepContractClause').value.trim(), note=document.getElementById('prepEmailNote').value.trim();
+ if(!firm||!store||!work){alert('Önce ilgili ekrandan firmayı seçin; mağaza adı ve iş kalemi / eksik açıklamasını kontrol edin.');return;}
+ const fmt=v=>v?new Date(v+'T00:00:00').toLocaleDateString('tr-TR'):'Sözleşmeye / işin kapsamına göre belirlenecek';
+ const title='GARANTİ / SERVİS İŞİ BİLDİRİMİ';
+ preparedCompanyMail=`Sayın Yetkili,\n\n${store} ${code} mağazamız için ${'garanti / servis takibinde tespit edilen arıza veya uygunsuzluk'} aşağıda belirtilmiştir.\n\n${title}\n${work}\n\nİlk müdahale için son tarih: ${fmt(intervention)}\nİşin tamamlanması için son tarih: ${fmt(completion)}\nİlgili sözleşme / teknik şartname maddesi: ${clause||'İlgili sözleşme ve teknik şartname hükümleri esas alınacaktır.'}\n\n${note}\n\nSÖZLEŞMESEL YÜKÜMLÜLÜKLER VE CEZAİ ŞARTLAR\nİlgili sözleşme, teknik şartname ve varsa ek protokol hükümleri kapsamında işin süresinde ve teknik şartlara uygun şekilde tamamlanması gerekmektedir. Uygunsuzlukların giderilmesi ve gecikme halinde uygulanabilecek yaptırımlar bakımından ilgili sözleşmenin süre, aykırılık, cezai şart ve üçüncü kişiye yaptırma hükümleri saklıdır. Somut işe uygulanacak süre ve yaptırım, ilgili sözleşme ve işin kapsamı esas alınarak değerlendirilecektir. Bu bildirim tek başına otomatik cezai şart tahakkuku anlamına gelmez.\n\nBelirtilen süreler içinde müdahale edilerek işin tamamlanması ve bu e-posta zincirine yazılı dönüş yapılması rica olunur.\n\nBİM MGM`;
+ document.getElementById('preparedEmailBody').value=preparedCompanyMail;
+ defectEmailPrepared=true;
+}
+
+
+document.getElementById('openCompanyEmail')?.addEventListener('click',()=>{if(!preparedCompanyMail)buildCompanyEmail();if(!preparedCompanyMail)return;const firm=getPrepFirm();const to=(defaultFirmEmails[firm]||'').split(/[;,\s]+/).filter(Boolean);if(!to.length){alert('Bu firma için kayıtlı e-posta adresi bulunamadı.');return;}const type=document.getElementById('prepEmailType').value;const store=document.getElementById('prepStoreName').value;location.href=`mailto:${to.map(encodeURIComponent).join(',')}?subject=${encodeURIComponent((type==='delivery'?'Mağaza eksik bildirimi':'Garanti / servis bildirimi')+' – '+store)}&body=${encodeURIComponent(preparedCompanyMail)}`;});
 const emailFirmSelect=document.getElementById('emailFirmSelect');
 const deliveryFirmSelect=document.getElementById('deliveryFirm');
 const emailPreview=document.getElementById('selectedFirmEmailPreview');
@@ -608,37 +1029,14 @@ emailFirmSelect?.addEventListener('change',updateEmailFirmSelection);
 deliveryFirmSelect?.addEventListener('change',()=>{
  if(emailFirmSelect){emailFirmSelect.value=deliveryFirmSelect.value;updateEmailFirmSelection();}
 });
-document.getElementById('sendDefectEmailBtn')?.addEventListener('click',()=>{
- const selectedFirm=emailFirmSelect?.value||'', email=defaultFirmEmails[selectedFirm]||'';
- if(!selectedFirm){alert('Önce firmayı seç.');return;}
- if(!['mgm','sm','bs'].some(k=>approvalState[k]?.decision==='issue')){alert('Önce MGM, SM veya BS alanlarından Eksik / Tespit kaydı oluşturulmalı.');return;}
- const recipients=(email||'').split(/[;,\s]+/).filter(Boolean);
- if(!recipients.length||recipients.some(a=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a))){alert('Seçili firmanın kayıtlı e-posta adresi bulunamadı veya geçersiz.');return;}
- const issues=[];
- document.querySelectorAll('#checks .check').forEach((row,index)=>{
-  const selected=row.querySelector(`input[name="item${index}"]:checked`);
-  if(selected && selected.value==='Hayır'){
-   const title=row.querySelector('.item-title')?.innerText?.trim()||`${index+1}. kontrol maddesi`;
-   const note=row.querySelector(`#itemNote${index}`)?.value?.trim();
-   issues.push(`${index+1}. KALEM – EKSİK: ${title}${note?`\n   Açıklama: ${note}`:''}`);
-  }
- });
- const store=document.getElementById('quickStoreName')?.value||'Mağaza';
- const code=document.getElementById('quickStoreCode')?.value||'';
- const detail=document.getElementById('generalAssessment')?.value||'Kontrol tutanağındaki eksik ve tespitler.';
- const dueValue=document.getElementById('commonDue')?.value||'';
- const dueDate=dueValue?new Date(dueValue+'T00:00:00').toLocaleDateString('tr-TR'):'Belirtilmemiş';
- const subject=encodeURIComponent(`Mağaza eksik / tespit bildirimi – ${store} ${code}`);
- const body=encodeURIComponent(`Sayın Yetkili,\n\n${store} ${code} mağazasında yapılan ortak kontrolde aşağıdaki eksikler tespit edilmiştir. Belirtilen işlerin tamamlanmasını rica ederiz.\n\nEKSİK KALEMLER (31 MADDELİK TESLİM TUTANAĞI)\n${issues.length?issues.join('\n\n'):'Eksik işaretlenmiş kalem bulunmuyor.'}\n\nEKSİKLERİN TAMAMLANMASI İÇİN SON TARİH: ${dueDate}\n\nGenel değerlendirme / tutanak açıklaması: ${detail}\n\nEksikler tamamlandığında bu e-posta zincirine yanıt vererek tamamlanma bildiriminizi iletiniz. MGM, SM ve BS onay sürecini uygulama üzerinden sürdürecektir.\n\nBİM MGM`);
- defectEmailPrepared=true;
- window.location.href=`mailto:${recipients.map(encodeURIComponent).join(',')}?subject=${subject}&body=${body}`;
-});
+// Firma e-postaları, teslim ve garanti süreçlerinden bağımsız tek hazırlama ekranından oluşturulur.
 document.getElementById('recordFirmReplyBtn')?.addEventListener('click',()=>{
  const reply=document.getElementById('firmCompletionReply')?.value.trim();
  if(!defectEmailPrepared){alert('Önce firmaya eksik bildirimini hazırlayın.');return;}
  if(!reply){alert('Firmanın e-posta yanıtı veya tamamlanma bildirimi özetini girin.');return;}
  firmReplyRecorded=true;
- 
+ const firmStatus=document.getElementById('firmCompletionStatus');
+ if(firmStatus){firmStatus.className='notice success';firmStatus.textContent='Firma tamamlama e-postası kaydedildi. MGM, SM ve BS yeniden kontrol edip onay vermelidir.';}
  alert('Firma tamamlanma bildirimi kaydedildi. MGM, SM ve BS kendi onaylarını yeniden vermeli.');
  ['mgm','sm','bs'].forEach(k=>{approvalState[k]=null;const p=approvalPeople[k];document.getElementById(p.status).textContent='Yeniden onay bekliyor';document.getElementById(p.status).className='tag amber';document.getElementById(p.meta).textContent='Firma yanıtı sonrası yeniden onay bekleniyor.';document.getElementById(p.decision).value='';});
  updateApprovalSummary();
@@ -647,6 +1045,8 @@ function resetApprovals(){
  for(const key of Object.keys(approvalState)){approvalState[key]=null;const p=approvalPeople[key];document.getElementById(p.status).textContent='Değerlendirme bekliyor';document.getElementById(p.status).className='tag gray';document.getElementById(p.meta).textContent='Henüz değerlendirme yapılmadı.';if(p.decision)document.getElementById(p.decision).value='';}
  firmReplyRecorded=false;defectEmailPrepared=false;
  document.getElementById('firmCompletionReply').value='';
+ const firmStatus=document.getElementById('firmCompletionStatus');
+ if(firmStatus){firmStatus.className='notice';firmStatus.textContent='Firma tamamlama e-postası bekleniyor.';}
  updateApprovalSummary();
 }
 
@@ -660,10 +1060,15 @@ document.getElementById('saveFinalDeliveryBtn')?.addEventListener('click',()=>{
  if(defectEmailPrepared&&!firmReplyRecorded){alert('Firma tamamlanma bildirimi kaydedilmeden kesin teslim yapılamaz.');return;}
  const finalDate=document.getElementById('finalDeliveryDate')?.value;
  if(!finalDate){alert('Kesin teslim tarihini girmeden mağazayı onaylayamazsın.');return;}
- const st={...pendingDeliveryStore}; stores.push(st); newStores.push(st);
+ if(!validateDeliveryDateOrder(true))return;
+ const st={...pendingDeliveryStore,
+  deliveryFileStatus:'Kapandı',
+  deliveryClosedAt:new Date().toLocaleString('tr-TR'),
+  firmCompletionMail:firmReplyRecorded?(document.getElementById('firmCompletionReply')?.value.trim()||'Firma tamamlama e-postası kaydedildi'):'Eksik bildirimi gerektirmeyen teslim'
+ }; stores.push(st); newStores.push(st);
  const start=new Date(finalDate+'T00:00:00'), expiry=new Date(start);expiry.setFullYear(expiry.getFullYear()+2);
  const fmt=d=>`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
- activeWarrantyStores.push({code:st.code,name:st.name,expiry:fmt(expiry),remainingDays:Math.ceil((expiry-new Date(new Date().toDateString()))/86400000)});
+ activeWarrantyStores.push({code:st.code,name:st.name,startDate:finalDate,expiry:fmt(expiry),remainingDays:Math.ceil((expiry-new Date(new Date().toDateString()))/86400000)});
  renderStores();refreshAllStoreLists();
  const total=document.getElementById('totalStoresCount');if(total)total.textContent=stores.length;
  const activeCount=document.getElementById('activeWarrantyCount');if(activeCount)activeCount.textContent=activeWarrantyStores.length;
@@ -671,9 +1076,9 @@ document.getElementById('saveFinalDeliveryBtn')?.addEventListener('click',()=>{
  const wa=document.getElementById('warrantyActiveCount');if(wa)wa.textContent='Tabloda garantisi devam eden: '+activeWarrantyStores.length;
  const we=document.getElementById('warrantyExpiredCount');if(we)we.textContent='Tabloda 2 yılı dolmuş: '+(stores.length-activeWarrantyStores.length);
  document.getElementById('warrantySearch')?.dispatchEvent(new Event('input'));
- document.getElementById('deliveryStoreSummary').textContent=st.code+' – '+st.name+' MGM, SM ve BS onaylarıyla kesin teslim edildi; iki yıllık garanti takibi başladı.';
+ document.getElementById('deliveryStoreSummary').textContent=st.code+' – '+st.name+' DOSYASI KAPANDI. Firma bildirimi ve MGM, SM, BS kesin onayları tamamlandı; iki yıllık garanti takibi başladı.';
  pendingDeliveryStore=null;document.getElementById('quickStoreCode').value='';document.getElementById('quickStoreName').value='';document.getElementById('quickStoreMessage').textContent='';
- alert('MGM, SM ve BS onayları tamamlandı. Mağaza listelere eklendi ve 2 yıllık garanti takibi başlatıldı.');resetApprovals();
+ alert('Firma tamamlama e-postası kaydedildi; MGM, SM ve BS kesin onayları tamamlandı. DOSYA KAPANDI. Mağaza listelere eklendi ve 2 yıllık garanti takibi başlatıldı.');resetApprovals();
 });
 
 
@@ -712,5 +1117,155 @@ document.getElementById('exportDeliveryPdfBtn')?.addEventListener('click',()=>{
  window.addEventListener('afterprint',restore,{once:true});
  window.print();
 });
+
+// MGM iş kalemi kataloğu: adlar, kullanıcının sağladığı MGM-2A–MGM-2E ihale Excel'indeki iş kalemi sütunlarından alınmıştır.
+const workCatalog={"İNŞAAT İŞLERİ": ["DUVAR KAPLAMA TEK YÜZ ALÇIPAN", "DUVAR KAPLAMA ÇİFT YÜZ ALÇIPAN", "BOARDEX KAPLAMA VE MUADİLİ ÜRÜNLER TEKYÜZ", "BOARDEX KAPLAMA VE MUADİLİ ÜRÜNLER ÇİFT YÜZ", "TAŞ YÜNÜ ASMA TAVAN 600*600 mm. ( MALZEME+ İŞÇİLİK + APARAT) h:2,70", "C 60 ALÜMİNYUM PROFİL", "C 60 DUBLE PROFİL", "C 60 KÖŞE PROFİLİ OVAL", "OFİS VE MUTFAK ALDOKS KAPI (100Xh:215) (ALDOKS GENİŞ SERİ)", "WC VE ASANSÖR ALDOKS KAPI (80Xh:215) (ALDOKS GENİŞ SERİ) ASANSÖR ALDOKS KAPIYA POMPA DAHİLDİR.", "ALÜMİNYÜM KÜPEŞTE MERDİVEN KORKULUĞU", "PASLANMAZ KROM BORU MERDİVEN KORKULUĞU", "GİRİŞ İÇ + DIŞ KAPISI VE KABİN İÇ CAM YAPIMI", "AFİŞLİK TAKILACAK ALAN CAM YAPIMI", "DIŞ CEPHE CAMLARI", "REFLEKTE PENCERE", "KABİN ÜZERİNE LAMBRİ (MENFEZ DAHİL)", "KABİN ÜZERİNE LAMBRİ SAÇLI", "METAL APARAT (JENERATÖR EGZOZ BORUSU )", "DEMİR KAPI (DEPO İÇ VE DIŞ)", "ALÜMİNYUM KAPI (DEPO İÇ VE DIŞ )", "ACİL ÇIKIŞ, YANGIN KAPISI", "VASİSTAS PENCERE (DEPO-WC-OFİS) (SİNEKLİK DAHİL) 60X80 CM", "DEMİR MENFEZ JENERATÖR ÖNÜNE MENFEZ VE ÜZERİNE AÇILIR KAPANIR 1.5 MM SAC YAPIMI", "ALÜMİNYUM MENFEZ (TEL SİNEKLİK DAHİL)", "PARMAKLIK", "DEMİR KÖŞEBENT (KOLON İÇİN) (DEPO)", "DEMİR RAMPA KATLANIR 80X150 CM", "KORKULUK", "DEMİR KAFES", "DEMİR DÖNER MERDİVEN", "SAÇ KAPLAMA", "PASLANMAZ SAÇ KAPLAMA", "KAUÇUK KÖŞE KORUMA 4 ADET DEPO KOLON KÖŞESİ 2 ADET SEVKİYAT RAMPASI KENARINA KULLANILACAKTIR", "DEMİR BARİYER", "TEMİZLİK MALZEMESİ DOLABI + LAVABO (SİFON DAHİL)", "AYAKLI LAVABO (SİFON DAHİL)", "KLOZET+REZEVUAR + KAPAK + İÇTAKIM", "LAVABO - EVYE MUSLUĞU", "KROM MUSLUK", "ARA MUSLUĞU", "ANKASTRE ARA MUSLUK (WC TAHARET MUSLUĞU)", "ÇELİK SPİRAL", "KAĞITLIK (KROM NİKEL)", "HAVLULUK (KROM NİKEL)", "SIHHİ TESİSAT İŞLERİ ( WC HAVALANDIRMA BUZDOLABI MUTFAK, YER SÜZGECİ KARE VE METAL) MEVCUT SU TESİSATI İPTALİ", "ÇERÇEVELİ AYNA", "FOSEPTİK YAPILMASI", "WC LAVABO ATIK SU ÖĞÜTÜCÜ", "DUVAR YAPIMI 15 LİK BİMS KULLANILACAKTIR VE BİNA GİRİŞİNDEKİ MERDİVEN DUVARINDA YARIM KALAN YER TAMAMLANACAKTIR", "SIVA YAPIMI - MAĞAZA DIŞ CEPHESİNE ( YAN DUVARLAR DAHİL ) DEKORATİF MİNERAL SIVA YAPILMASI İSKELE dahil", "ALÇI SIVA YAPIMI (ALÇISIVA - SATEN ALÇI)", "SERAMİK KAPLAMA", "ZEMİN KAPLAMA YAPIMI 60X60 (GRANİT+YAPIŞTIRICI+DERZ DAHİL)", "ZEMİN KAPLAMA ÖNCESİ MAĞAZA ZEMİNİNE ŞAP ATIMI (h:7 CM", "DENİZLİK YAPIMI TEK TARAFI PAHLI", "SÜPÜRGELİK YAPIMI", "FAYANS KAPLAMA", "DUVAR YIKIM İŞÇİLİK JENERATÖR MENFEZ YERİ DAHİL", "KAROT İLE ZEMİN KESİMİ-ELMAS BIÇAK İLE SULU ZEMİN KESİMİ", "PLATFORM YAPIMI MAĞAZA ÖNÜ SAHANLIK VE 2,20 MT SEVKİYAT RAMPASI DAHİL", "MERDİVEN YAPIMI", "ENGELLİ RAMPA YAPIMI KADEMELİ", "PLASTİK BOYA", "YAĞLI BOYA", "DIŞ CEPHE BOYASI", "DIŞ CEPHE ALÜMİNYUM KOMPOZİT PANEL", "DIŞ CEPHE KAPLAMA TUĞLASI", "SANDVİÇ PANEL TSE 1. KALİTE", "OTOMATİK KEPENK YAPIMI MANUEL KOL+ALICI+KART+KUMANDA", "HİDROLİK SİSTEMLİ YÜK LİFTİ 1100 KG. (SEYİR MESAFESİ H:….......)", "YÜK LİFTİ YERİ GÜÇLENDİRME PROJESİ", "100 LÜK KUTU PROFİL İLE YÜK LİFTİ YAPIMI", "YÜK LİFTİ ZEMİN KIRIMI", "MAĞAZA EKİPMANLARI TAKİP, TESLİM VE ORGANİZASYON BEDELİ", "MAĞAZA TADİLAT TEMİZLİĞİ", "İŞ MAKİNESİYLE ÖN CEPHENİN KAZINMASI VE MOLOZ ATILMASI", "KAZINAN ÖN CEPHE ALANINA ÇELİK HASIRLI BETON ATILMASI", "GRUP MOTORU ALTINA SEHPA YAPIMI (40X60X3 MM PROFİL VE 3/4 BAKLAVALI SAC KULLANILARAK )", "GRUP MOTORU İÇİN 3X3 GALVANİZ ÇESAN TELLİ KAFES YAPILMASI", "PLASTİK ARAÇ BARİYERİ TEMİNİ VE MONTAJI", "MDF BAZA YAPIMI", "MAĞAZA ÇATISININ KAPATILMASI İÇİN TRAPEZ SAC TEMİNİ VE MONTAJI", "ÇATI KAPAMASI İÇİN 40X80X3 MM PROFİL KULLANIMI", "ÇATI KAPAMASI İÇİN 40X60X2 MM PROFİL KULLANIMI", "ÇATI KAPAMASI DİKMELERİ İÇİN 100X100X5 MM PROFİL KULLANIMI", "DİKMELER İÇİN 25X25X10 MM 4 DELİKLİ ANKRAJ PLAKASI KULLANIMI", "YATAY DERE YAPIMI", "DİKEY OLUK YAPILMASI", "VİNÇ KULLANIM BEDELİ", "BOARDEX İLE KAPATILACAK YERLER İÇİN 40X60X3 MM PROFİL KULLANIMI", "BOARDEX KAPAMASI YAPILACAK YER İÇİN 6 CM STRAFOR MANTOLAMA YAPILMASI", "BİNA ARKA CEPHESİNDE BULUNAN PİS SU GİDERİNE MAĞAZA GİDERİNİN BAĞLANMASI", "BİNA ARKA CEPHESİNDE BULUNAN TEMİZ SU HATTININ MAĞAZA İÇİNE ALINMASI", "MAĞAZA GELİŞTİRME MÜDÜRÜ:", "TARİH :", "İMZA :"], "ELEKTRİK İŞLERİ": ["ANA DAĞITIM PANOSU (EMA-PNP-ERTEK) (2000X700x350 mm RAL 7035 PANO)", "OTOMATİK SİGORTA (3x63 A 10kA)", "4X63 A. 300 mA. KAÇAK AKIM RÖLESİ GECİKMELİ TİP", "DİGİTAL SAYAÇ (3X10 (100) A. KOMBİ)", "DİGİTAL SAYAÇ KUTUSU", "1x19W ARMATÜR ((MAĞAZA AYDINLATMA)", "1X20W DIŞ LED ETANJ (DIŞ AYDINLATMA-OFİS-MUTFAK-DEPO)", "60 LED ACİL BATARYALI IŞILDAK (ACİL AYDINLATMA)", "SENSÖRLÜ TAVAN ARMATÜRÜ ( WC -YÜKLİFTİ VE MERDİVEN ÜZERİNE 2x9 W LED AMPUL DAHİL )", "EXIT ACİL YÖNLENDİRME ARMATÜRÜ", "3x1,5 mm2 NHXMH KABLO (HALOJEN FREE)", "3x2,5 mm2 NHXMH KABLO (HALOJEN FREE)", "5x2,5 mm2 N2XH KABLO (HALOJEN FREE)", "5x4 mm2 N2XH KABLO (HALOJEN FREE)", "5x6 mm2 N2XH KABLO (HALOJEN FREE)", "5x16 mm2 N2XH KABLO (HALOJEN FREE)", "2x2,5 mm2 NHXMH KABLO (HALOJEN FREE)", "2x1,5 mm2 NHXMH KABLO (HALOJEN FREE)", "10 mm2 HO7Z (SARI YEŞİL) KABLO (HALOJEN FREE)", "16x32 PVC KANAL (SONLANDIRMA-KÖŞE VE BİRLEŞİM ELM DAHİL)", "50x80 PVC KANAL (SONLANDIRMA-KÖŞE, BİRLEŞİM, ARMADA KAİDE ELEMANLARI DAHİL)", "100 mm KABLO TAVASI ( PREGALVENİZ AĞIR HİZMET TİPİ )", "200 mm KABLO TAVASI ( PREGALVENİZ AĞIR HİZMET TİPİ )", "KASA ALTI KABLO TOPLAMA SPİRALİ", "TOPRAKLAMA ÇUBUĞU ( 1,5 Metre boyunda - 20 mm çapında )", "ANAHTAR VE PRİZLER (TAKIM HALİNDE) 1 ADET USB 1 ADET TYPE C PRİZİ MİNİ BUZDOLABI PRİZİ DAHİL (LEGRAND)", "ASPİRATÖR VORTİCE M:150/6", "ALÜMİNYUM BORU (AHT HATLARI İÇİN)", "SMM ELEKTRİK MÜHENDİSİ ONAYLI ELEKTRİK İÇ TESİSAT PROJESİ ÇİZİLMESİ", "ELEKTRİK İŞLERİ İŞÇİLİK BEDELİ (PROJE BEDELİ İŞ TAKİBİ DAHİL) MEVCUT ELEKTRİK TESİSATI İPTALİ", "STANDART DIŞI YAPILAN İLAVE İŞLER", "2X0,75 KABLO KULLANIMI", "5X10 KABLO KULLANIMI", "KUMTEL ISITICI TEMİNİ VE MONTAJI"], "KAPLAMA İŞLERİ": ["Alt Bazasız Paketleme Rafı RALL 7022 RENK KODLU ÇITA + SONOMA RENGİ 18MM MDF", "Kolon ve Duvar Kaplaması SONOMA+TOPRAK RENK 18 MM MDF YILDIZ-KASTAMONU TEVERFAN", "Metal Raf Üstü Duvar Kaplaması SONOMA+TOPRAK RENK 18 MM MDF YILDIZ-KASTAMONU TEVERFAN", "Palet Üzeri Metal Raf Üstü Duvar Kaplaması SONOMA+TOPRAK RENK 18 MM MDF YILDIZ-KASTAMONU TEVERFAN", "Portatif Orta Reyon Etiketliği (Tavana Monte) (TAŞYÜNÜ APARATI DAHİL) RALL 7022 RENK KODLU ÇITA + TOPRAK RENK 18 MM MDF", "Portatif Duvar Etiketliği (Duvara Monte) RALL 7022 RENK KODLU ÇITA + TOPRAK RENK 18 MM MDF", "Duvar Bilgilendirme Etiketliği (Duvara Monte) RALL 3020 RENK KODLU ÇITA + TOPRAK RENK 18 MM MDF", "Orta Reyon Alüminyum ve Cam Seperatör Yapımı (Zemine Monte) RALL 7022 RENK", "Alışveriş Arabası (Tekli) Alüminyum ve Cam Seperatör Yapımı (Zemine Monte) RALL 7022 RENK KODU", "Alışveriş Arabası (Çiftli) Alüminyum ve Cam Seperatör Yapımı (Zemine Monte) RALL 7022 RENK KODU", "Mutfak mdf lam yapımı 18 mm (alt+üst modül) + MERMERİT TEZGAH", "TEMİZLİK DOLABI 18 mm MDF (AYAKLI LAVABO ALTI)"], "REKLAM İŞLERİ": ["TEK YÖNLÜ IŞIKLI CEPHE TABELA (AYAK DAHİL)(LED)", "ÇİFT YÖNLÜ IŞIKLI BAYRAK TABELA (ASKI AYAK DAHİL)(LED)", "BAYRAK DİREKLİ ÇİFT YÖN TABELA (75 x 150 cm ) (DİREK BOYU 4,25 m) (LED)", "BAYRAK DİREKLİ ÇİFT YÖN TABELA (100 x 200 cm ) (DİREK BOYU 4,70 m) (LED)", "TEK YÖNLÜ YÖNLENDİRME REKLAMLARI", "ÇİFT YÖNLÜ YÖNLENDİRME REKLAMLARI", "MAĞAZA ÖNÜ ÇİFT YÖNLÜ SAC PANO AYAKLI (YÖNLENDİRME OKLU)", "KABİN İÇİ KIRMIZI RENK FOLYO KAPLAMA (Rall 3020)", "POSTER PANOLARA FOLYO UYGULAMASI", "FOLYO YAPIMI (İÇTEN VEYA DIŞTAN)", "FİLM UYGULAMASI (İÇTEN VEYA DIŞTAN)", "MAĞAZA İÇİ STICKERLERI (TAKIM HALİNDE ) (MONTAJ DAHİL)", "İŞ GÜVENLİĞİ STICKER VE LEVHALARI (MONTAJ DAHİL)", "HAYIRLI KANDİLLER", "ENVANTER - ÖĞLE TATİLİ", "ÇERÇEVE (ENVANTER - ÖĞLE TATİLİ DÖNKARTI İÇİN)", "SÜSLEME BAYRAĞI KIRMIZI-BEYAZ (İŞÇİLİK, MONTAJ DAHİL)", "IŞIKLI AFİŞ PANOSU AYAKSIZ DUVARA MONTE - YANYANA", "IŞIKLI AFİŞ PANOSU AYAKSIZ DUVARA MONTE - ÜST ÜSTE", "IŞIKLI AFİŞ PANOSU AYAKLI ZEMİNE MONTE - YANYANA", "IŞIKLI AFİŞ PANOSU AYAKLI ZEMİNE MONTE - ÜSTÜSTE", "MÜJDE BİM GELDİ / YENİLENDİ (DİJİTAL BASKI) + (ÇEVRESİ YIRTILMAZ HASIR BEZ KAPLI)"], "ISITMA İŞLERİ": ["KOMBİ (HERMETİK BACA VE DİRSEĞİ 90º DAHİL)", "20 LİK İÇTEN FOLYOLU KALORİFER BORUSU", "25 LİK İÇTEN FOLYOLU KALORİFER BORUSU", "32 LİK İÇTEN FOLYOLU KALORİFER BORUSU", "PEX - B PLUS MOBİL KALORİFER BORUSU", "20'LİK PPRC TEMİZ SU BORUSU", "PPRC FİTİNGS (KOMPLE KOMBİ MONTAJ MALZ. DAHİL)", "600 x 2000 RADYATÖR", "600 x 1200 RADYATÖR", "600 x 1000 RADYATÖR", "400 x 2000 RADYATÖR", "400 x 1600 RADYATÖR", "400 x 1000 RADYATÖR", "400 x 800 RADYATÖR", "400 x 600 RADYATÖR", "RADYATÖR MONTAJ MALZEMESİ", "RADYATÖR VANASI", "OTOMATİK HAVA PÜRJÖRÜ", "DOĞALGAZ BORUSU", "DOĞALGAZ TESİSATI MONTAJ MALZEMELERİ", "DOĞALGAZ PROJESİ", "MONTAJ VE İŞÇİLİK BEDELİ", "DOĞAL GAZ KAÇAK DEDEKTÖRÜ", "SİRKÜLASYON POMPASI", "DENGE KABI", "VENTİLASYON DELİĞİ AÇILMASI VE KAPAK TAKILMASI", "KOMBİ BACA DELİĞİ AÇILMASI", "KOMBİ SİGORTA VE KUTUSUNUN TAKILMASI", "SELENOİD VANA", "PETEK ÜSTÜ ISI YÖNLENDRİCİ APARATI", "DOĞALGAZ KULLANIMI İÇİN ŞATOF", "SU SAATİNİN TAŞINMASI", "MAĞAZA GELİŞTİRME MÜDÜRÜ:", "TARİH :", "İMZA :"]};
+const workGroups=Object.keys(workCatalog);
+function fillWorkGroup(id){const el=document.getElementById(id);if(!el)return;el.innerHTML='<option value="">Ana iş grubu seçiniz</option>'+workGroups.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function updateWorkItems(prefix){const group=document.getElementById(prefix+'WorkGroup')?.value||'';const type=document.getElementById(prefix+'WorkType')?.value||'standard';const sel=document.getElementById(prefix+'WorkItem');if(!sel)return;const items=type==='standard'?(workCatalog[group]||[]):[];sel.innerHTML='<option value="">'+(type==='extra'?'Ek iş açıklamasını aşağıya yazın':'İş kalemi seçiniz')+'</option>'+items.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');sel.disabled=type==='extra'||!group;}
+['fault','staff','staffDelivery'].forEach(prefix=>{fillWorkGroup(prefix+'WorkGroup');document.getElementById(prefix+'WorkGroup')?.addEventListener('change',()=>updateWorkItems(prefix));document.getElementById(prefix+'WorkType')?.addEventListener('change',()=>updateWorkItems(prefix));});
+// Rol tabanlı demo görünümü. SM/BS tarafında sadece bildirim ekranı görünür; firma ve yönetim menüleri kapatılır.
+const DELIVERY_FINDING_KEY='bim_mgm_delivery_staff_findings_v2';
+function loadDeliveryStaffFindings(){try{return JSON.parse(localStorage.getItem(DELIVERY_FINDING_KEY)||'[]')}catch(e){return []}}
+function saveDeliveryStaffFindings(rows){try{localStorage.setItem(DELIVERY_FINDING_KEY,JSON.stringify(rows))}catch(e){}}
+function populateStaffDeliveryStores(){const sel=document.getElementById('staffDeliveryStore');if(!sel)return;const opts=(typeof newStores!=='undefined'?newStores:[]);sel.innerHTML='<option value="">Mağaza seçiniz</option>'+opts.map(x=>`<option value="${escapeHtml(x.code)}">${escapeHtml(x.code+' – '+x.name)}</option>`).join('');}
+function renderDeliveryStaffFindings(){
+ const box=document.getElementById('deliveryStaffFindingsInbox');
+ const allRows=loadDeliveryStaffFindings();
+ const code=document.getElementById('quickStoreCode')?.value.trim()||'';
+ const rows=code?allRows.filter(x=>
+  String(x.storeCode||'').trim().toLocaleUpperCase('tr')===code.toLocaleUpperCase('tr')
+ ):[];
+
+ if(box){
+  const renderGroup=(role,label)=>{
+   const items=rows.filter(x=>(x.role||'').toUpperCase()===role);
+   const content=items.length?items.slice().reverse().map(x=>{
+    const store=x.storeName||x.storeCode||'';
+    const work=[x.group,x.item||x.customItem].filter(Boolean).join(' · ');
+    return `<div style="box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:6px 8px;margin:3px 0;border:1px solid var(--line);border-radius:4px;background:transparent">
+     <b style="display:block;font-size:12px;font-weight:600;overflow-wrap:anywhere">${escapeHtml(store)}</b>
+     ${work?`<div style="font-size:11px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere">${escapeHtml(work)}</div>`:''}
+     <div style="font-size:12px;line-height:1.3;margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(x.description||'')}</div>
+     <small style="display:block;font-size:10px;color:var(--muted);margin-top:3px">${escapeHtml(x.date||'')}</small>
+    </div>`;
+   }).join(''):'<p class="muted" style="margin:4px 0">Bu mağaza için henüz tespit bulunmuyor.</p>';
+   return `<section style="width:100%;min-width:0;margin:0"><h4 style="font-size:12px;font-weight:600;margin:4px 0">${label}</h4>${content}</section>`;
+  };
+  box.style.cssText='display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;background:transparent;border:0;padding:0;margin:0;border-radius:0;box-shadow:none';
+  box.innerHTML=code
+   ? renderGroup('SM','SM – Satış Müdürü')+'<div style="border-top:1px solid var(--line);margin:5px 0"></div>'+renderGroup('BS','BS – Bölge Sorumlusu')
+   : '<p class="muted" style="margin:4px 0">Önce mağaza seçildiğinde o mağazaya ait tespitler burada görüntülenir.</p>';
+ }
+
+ const field=document.getElementById('generalAssessment');
+ if(!field)return;
+ const marker='[Teslim tespitleri]';
+ const existing=field.value||'';
+ const base=(field.dataset.baseAssessment!==undefined)
+  ? field.dataset.baseAssessment
+  : (existing.includes(marker)?existing.split(marker)[0].trimEnd():existing);
+ field.dataset.baseAssessment=base;
+ const notes=rows.map(x=>{
+  const item=String(x.item||x.customItem||'').trim();
+  const isApproval=/^(SM|BS)\s+eksik\s*\/\s*tespit açıklaması$/i.test(item);
+  const work=[x.group,item&&!isApproval?item:''].filter(Boolean).filter(v=>v!=='Teslim tutanağı').join(' · ');
+  return [work,x.description].filter(Boolean).join(' — ');
+ }).filter(Boolean);
+ field.value=base+(notes.length?'\n\n'+marker+'\n'+notes.map((x,i)=>`${i+1}. ${x}`).join('\n'):'');
+ resizeGeneralAssessment();
+}
+function resizeGeneralAssessment(){
+ const field=document.getElementById('generalAssessment');
+ if(!field)return;
+ field.style.height='auto';
+ field.style.height=Math.max(105,field.scrollHeight)+'px';
+}
+document.getElementById('generalAssessment')?.addEventListener('input',e=>{
+ resizeGeneralAssessment();
+ const marker='[Teslim tespitleri]';
+ e.target.dataset.baseAssessment=(e.target.value||'').split(marker)[0].trimEnd();
+});
+document.getElementById('quickStoreCode')?.addEventListener('change',()=>renderDeliveryStaffFindings());
+const roleNames={mgm:'MGM',assistant:'MGM Asistanı',sm:'SM',bs:'BS'};
+let currentDemoRole='mgm';
+function setDemoRole(role){
+ currentDemoRole=role;
+ const staff=['sm','bs'].includes(role);
+ document.body.classList.toggle('staff-mode',staff);
+ document.querySelectorAll('.management-only').forEach(el=>{el.style.display=staff?'none':(el.tagName==='BUTTON'?'':'block');});
+ document.querySelectorAll('.staff-only').forEach(el=>{el.style.display=staff?(el.tagName==='BUTTON'?'inline-block':'block'):'none';});
+ const checklist=document.getElementById('checks');
+ if(checklist){checklist.style.display=staff?'none':'';checklist.querySelectorAll('input,textarea,select').forEach(el=>{el.disabled=false;});}
+ const checklistHeading=document.querySelector('#delivery .checklist-heading');
+ if(checklistHeading)checklistHeading.style.display=staff?'none':'';
+ document.querySelectorAll('#nav button[data-page]').forEach(b=>{const page=b.dataset.page;const allowed=staff?(page==='staffPortal'||page==='delivery'):page!=='staffPortal'&&page!=='internalInbox';b.style.display=allowed?(staff?'inline-block':''):'none';});
+ const target=staff?'delivery':'overview';
+ document.querySelectorAll('main .page').forEach(p=>p.classList.toggle('hidden',p.id!==target));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===target));
+ const roleLabel=document.querySelector('.role-switch span');if(roleLabel)roleLabel.textContent='Aktif rol: '+roleNames[role];
+ if(staff){
+  populateActiveWarrantyStores();populateStaffDeliveryStores();
+  fillSelect('staffSenderName',role==='sm'?smNames:bsNames,'Adınızı seçiniz');
+ } else {
+  fillSelect('staffSenderName',[],'SM / BS rolünü seçiniz');
+ }
+ renderDeliveryStaffFindings();
+ setApprovalPermissions();
+ renderNotices();
+ renderWarrantyControlReminders();
+}
+document.getElementById('submitStaffDeliveryFinding')?.addEventListener('click',()=>{
+ const sel=document.getElementById('staffDeliveryStore'),storeCode=sel?.value||'',storeName=sel?.selectedOptions?.[0]?.textContent||'';
+ const group=document.getElementById('staffDeliveryWorkGroup')?.value||'',type=document.getElementById('staffDeliveryWorkType')?.value||'standard';
+ const item=document.getElementById('staffDeliveryWorkItem')?.value||'',customItem=document.getElementById('staffDeliveryCustomWork')?.value.trim()||'',description=document.getElementById('staffDeliveryDescription')?.value.trim()||'';
+ if(!storeCode||!group||(!item&&!customItem)||!description){alert('Mağaza, ana iş grubu, iş kalemi ve tespit açıklaması zorunludur.');return;}
+ const date=document.getElementById('staffDeliveryFindingDate')?.value||new Date().toLocaleDateString('tr-TR');
+ const rec={id:'DF'+Date.now(),role:roleNames[currentDemoRole],storeCode,storeName,group,item,customItem,itemType:type==='extra'?'Ek iş':'Standart iş kalemi',description,date,status:'Yeni'};
+ const rows=loadDeliveryStaffFindings();rows.push(rec);saveDeliveryStaffFindings(rows);
+ const fb=document.getElementById('staffDeliveryFindingFeedback');if(fb){fb.classList.remove('hidden');fb.textContent='Tespit MGM gelen kutusuna kaydedildi; MGM Asistanı adresine e-posta taslağı açılıyor.';}
+ const body=`MGM ASİSTANINA – MAĞAZA TESLİM TESPİTİ\n\nBildiren: ${rec.role}\nMağaza: ${storeName}\nAna iş grubu: ${group}\nİş türü: ${rec.itemType}\nİş kalemi: ${item||customItem}\nTarih: ${date}\n\nTespit:\n${description}\n\nBu bildirim MGM tarafından değerlendirilecek ve gerekli görülürse yüklenici firmaya iletilecektir.`;
+ location.href='mailto:Irem.OZTORUN@bim.com.tr?subject='+encodeURIComponent(storeName+' – SM/BS Mağaza Teslim Tespiti')+'&body='+encodeURIComponent(body);
+ document.getElementById('staffDeliveryDescription').value='';document.getElementById('staffDeliveryCustomWork').value='';
+});
+document.getElementById('demoRole')?.addEventListener('change',e=>setDemoRole(e.target.value));
+function setStaffNoticeType(type){const ww=document.getElementById('staffWarrantyWorkspace');if(ww)ww.classList.remove('hidden');}
+document.getElementById('staffWarrantyTab')?.addEventListener('click',()=>setStaffNoticeType('warranty'));
+
+function populateActiveWarrantyStores(){const opts='<option value="">Mağaza seçiniz</option>'+activeWarrantyStores.map(s=>`<option value="${escapeHtml(s.code)}">${escapeHtml(s.code+' – '+s.name+' · Garanti bitiş: '+s.expiry)}</option>`).join('');const el=document.getElementById('staffStore');if(el){const old=el.value;el.innerHTML=opts;if(activeWarrantyStores.some(s=>s.code===old))el.value=old;}}
+const NOTICE_KEY='bim_mgm_demo_internal_notices_v1';
+function loadNotices(){try{return JSON.parse(localStorage.getItem(NOTICE_KEY)||'[]')}catch(e){return []}}
+function saveNotices(list){try{localStorage.setItem(NOTICE_KEY,JSON.stringify(list));}catch(e){alert('Tarayıcı depolamasına kaydedilemedi.');}}
+function renderNotices(){
+ const list=loadNotices();
+ const mine=document.getElementById('staffMyNotices');
+ if(mine)mine.innerHTML=list.filter(n=>n.role===roleNames[currentDemoRole]).slice().reverse().map(n=>`<div class="inbox-row"><b>${escapeHtml(n.senderName||n.role)} · ${escapeHtml(n.typeLabel)} · ${escapeHtml(n.storeName)}</b><span class="tag amber">${escapeHtml(n.status)}</span><p class="muted">${escapeHtml(n.group)} / ${escapeHtml(n.item||n.customItem||'İş kalemi belirtilmedi')}</p><p>${escapeHtml(n.description)}</p></div>`).join('')||'<p class="muted">Henüz bildirim göndermediniz.</p>';
+ const inbox=document.getElementById('assistantWarrantyNoticeList');
+ if(inbox)inbox.innerHTML=list.filter(n=>n.type==='warranty'&&['SM','BS'].includes(n.role)).slice().reverse().map(n=>`<div class="inbox-row"><div class="row between"><b>${escapeHtml(n.senderName||n.role)} (${escapeHtml(n.role)}) · ${escapeHtml(n.storeCode)} – ${escapeHtml(n.storeName)}</b><span class="tag amber">${escapeHtml(n.status)}</span></div><p class="muted">${escapeHtml(n.date)} · ${escapeHtml(n.group)} / ${escapeHtml(n.item||n.customItem||'İş kalemi belirtilmedi')}</p><p>${escapeHtml(n.description)}</p><label>İşlem durumu</label><select data-status="${n.id}"><option ${n.status==='Yeni'?'selected':''}>Yeni</option><option ${n.status==='İnceleniyor'?'selected':''}>İnceleniyor</option><option ${n.status==='Firmaya bildirildi'?'selected':''}>Firmaya bildirildi</option><option ${n.status==='Tamamlandı'?'selected':''}>Tamamlandı</option></select><label>MGM Asistanı notu</label><textarea data-note="${n.id}" rows="2" placeholder="İnceleme / işlem notu">${escapeHtml(n.managerNote||'')}</textarea><button class="btn primary" type="button" onclick="updateNotice('${n.id}')">Kaydet</button></div>`).join('')||'<p class="muted">Henüz SM / BS garanti bildirimi bulunmuyor.</p>';
+}
+window.updateNotice=function(id){const list=loadNotices();const n=list.find(x=>x.id===id);if(!n)return;const note=document.querySelector(`[data-note="${id}"]`);const status=document.querySelector(`[data-status="${id}"]`);n.managerNote=note?.value||'';n.status=status?.value||n.status;saveNotices(list);renderNotices();};
+document.getElementById('submitStaffNotice')?.addEventListener('click',()=>{
+const storeCode=document.getElementById('staffStore')?.value;
+const store=activeWarrantyStores.find(s=>s.code===storeCode);
+const group=document.getElementById('staffWorkGroup')?.value||'';
+const item=document.getElementById('staffWorkItem')?.value||'';
+const desc=document.getElementById('staffDescription')?.value.trim()||'';
+const senderName=document.getElementById('staffSenderName')?.value||'';
+if(!senderName){alert('Lütfen bildirim yapan personel olarak kendi adınızı seçin.');return;}
+if(!store||!group||!item||!desc){alert('Lütfen mağazayı, ana iş kalemini, alt iş kalemini ve tespit notunu doldurun.');return;}
+const role=roleNames[currentDemoRole];
+const date=new Date().toLocaleDateString('tr-TR');
+document.getElementById('staffNoticeFeedback').classList.remove('hidden');
+document.getElementById('staffNoticeFeedback').textContent='Garanti bildirimi için e-posta taslağı açılıyor. Bu bildirim uygulama içinde ayrıca kaydedilmez.';
+const mailBody=`MGM ASİSTANINA – GARANTİ TESPİT BİLDİRİMİ\n\nBildiren: ${senderName} (${role})\nMağaza Kodu: ${store.code}\nMağaza Adı: ${store.name}\nBildirim Tarihi: ${date}\nAna İş Kalemi: ${group}\nAlt İş Kalemi: ${item}\n\nTESPİT EDİLEN ARIZA / EKSİKLİK\n${desc}\n\nGereğinin değerlendirilmesini rica ederim.\n\n${senderName}`;
+document.getElementById('staffDescription').value='';
+document.getElementById('staffWorkItem').value='';
+location.href='mailto:Irem.OZTORUN@bim.com.tr?subject='+encodeURIComponent('MGM Asistanına | Garanti Tespit Bildirimi | '+store.code+' – '+store.name)+'&body='+encodeURIComponent(mailBody);
+});
+// MGM / MGM Asistanı doğrudan garanti-ariza kaydı da aynı beş ana grup ve katalogdan seçilir.
+document.getElementById('createFaultRecordBtn')?.addEventListener('click',()=>{const storeCode=document.getElementById('faultStore')?.value;const store=stores.find(s=>s.code===storeCode);const group=document.getElementById('faultWorkGroup')?.value;const item=document.getElementById('faultWorkItem')?.value||'';const custom=document.getElementById('faultCustomWork')?.value.trim()||'';const desc=document.getElementById('faultDescription')?.value.trim()||'';if(!store||!group||(!item&&!custom)||!desc){alert('Mağaza, ana iş grubu, iş kalemi (veya açıklaması) ve arıza açıklaması zorunludur.');return;}const list=loadNotices();list.push({id:'M'+Date.now(),role:roleNames[currentDemoRole],type:'warranty',typeLabel:'MGM doğrudan garanti / arıza kaydı',storeCode:store.code,storeName:store.name,group,itemType:document.getElementById('faultWorkType').value==='extra'?'Ek iş':'Standart iş kalemi',item,customItem:custom,date:new Date().toLocaleDateString('tr-TR'),priority:'Normal',description:desc,status:document.getElementById('faultStatus')?.value||'Yeni',managerNote:'Firma: '+(document.getElementById('faultFirm')?.value||'Henüz seçilmedi')});saveNotices(list);alert('Garanti / arıza kaydı oluşturuldu. Bildirim Gelen Kutusu bölümünden takip edebilirsiniz.');renderNotices();});
+renderNotices();populateActiveWarrantyStores();populateStaffDeliveryStores();renderDeliveryStaffFindings();setStaffNoticeType('warranty');setDemoRole('mgm');renderWarrantyControlReminders();
+
 </script>
 </body></html>
